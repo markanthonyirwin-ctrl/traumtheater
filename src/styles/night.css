@@ -4,9 +4,9 @@
    untouched. */
 
 .tn-root {
-  --tn-bg: #120a03;
-  --tn-bg-2: #1a0e04;
-  --tn-card: #24160a;
+  --tn-bg: #000;
+  --tn-bg-2: #0b0b0b;
+  --tn-card: #111;
   --tn-ink: #f5ecda;
   --tn-muted: rgba(245, 236, 218, 0.72);
   --tn-gold: #d4a84b;
@@ -16,7 +16,7 @@
   --tn-serif: 'IM Fell English', Georgia, serif;
   --tn-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 
-  background: radial-gradient(ellipse at 50% -10%, #2a1a0a 0%, var(--tn-bg) 60%) no-repeat, var(--tn-bg);
+  background: #000;
   color: var(--tn-ink);
   font-family: var(--tn-sans);
   font-size: 18px;
@@ -64,7 +64,7 @@
 .tn-form label > span { color: var(--tn-muted); }
 .tn-form input:not([type="checkbox"]), .tn-form textarea {
   width: 100%; font: inherit; font-size: 17px; color: var(--tn-ink);
-  background: #120a03; border: 1px solid var(--tn-line); border-radius: 8px; padding: 12px 14px;
+  background: #000; border: 1px solid rgba(245, 236, 218, 0.25); border-radius: 8px; padding: 12px 14px;
 }
 .tn-form input:focus, .tn-form textarea:focus { outline: 2px solid var(--tn-gold); outline-offset: 1px; }
 .tn-form textarea { resize: vertical; min-height: 130px; }
