@@ -8,7 +8,7 @@ import ShowEmbed from '../components/ShowEmbed.astro';
 import { pairs } from '../i18n/ui';
 import { testimonials } from '../data/testimonials';
 import { homeJsonLd } from '../data/jsonld';
-import { showName, molliePaymentLink, reportPrice } from '../data/show';
+import { showNames, showTaglines, molliePaymentLink, reportPrice } from '../data/show';
 import '../styles/night.css';
 
 // Under ~60 / ~155 characters so Google does not cut them off.
@@ -18,13 +18,15 @@ const description =
 
 // The three shortest, most specific quotes.
 const quotes = testimonials.filter(([name]) => ['Lisa M.', 'Sonja', 'Nicky E.'].includes(name));
+const showName = showNames.de;
+const showTagline = showTaglines.de;
 ---
 
 <Base title={title} description={description} path="/" jsonLd={homeJsonLd('de')} alternates={pairs.home} variant="night">
   <main class="tn-wrap">
     <section class="tn-hero">
       <div>
-        <div class="tn-eyebrow">{showName} · jede Woche auf YouTube</div>
+        <div class="tn-eyebrow">{showName} · {showTagline} · jede Woche live auf YouTube</div>
         <h1>Endlich verstehen, was dein <em>Traum</em> dir sagt.</h1>
         <p class="tn-sub">Live gedeutet, von einem Menschen. Dort, wo Apps und Traumlexika aufhören.</p>
         <img class="tn-hero-logo" src="/assets/logo-night.webp" width="1200" height="800"

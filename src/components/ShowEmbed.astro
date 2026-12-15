@@ -2,10 +2,11 @@
 // The latest episode. Loads nothing from YouTube until the visitor clicks, so
 // the page still makes zero third-party requests on load (see Datenschutz).
 import type { Lang } from '../i18n/ui';
-import { latestEpisodeId, youtubeChannelUrl, facebookPageUrl, showName } from '../data/show';
+import { latestEpisodeId, youtubeChannelUrl, facebookPageUrl, showNames } from '../data/show';
 
 export interface Props { lang?: Lang }
 const { lang = 'de' } = Astro.props;
+const showName = showNames[lang];
 
 const s = {
   de: {

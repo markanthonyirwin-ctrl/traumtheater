@@ -3,8 +3,17 @@
  * Netlify rebuilds. Nothing else needs to change.
  */
 
-/** Working title. Mark has not picked the final name yet. */
-export const showName = 'Traumtheater Live';
+/**
+ * Show name per language. "Dream Theatre" in British spelling on purpose: it
+ * matches Mark's English and keeps clear of the US band "Dream Theater".
+ */
+export const showNames = { de: 'Traumtheater', en: 'Dream Theatre' } as const;
+
+/** The quirky line under the show name. */
+export const showTaglines = {
+  de: 'Vorhang auf für deinen Traum',
+  en: 'Curtain up on your dream',
+} as const;
 
 /** Full YouTube channel URL, e.g. 'https://www.youtube.com/@traumtheater'. Empty hides the link. */
 export const youtubeChannelUrl = '';

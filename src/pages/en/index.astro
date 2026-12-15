@@ -7,7 +7,7 @@ import ShowEmbed from '../../components/ShowEmbed.astro';
 import { pairs } from '../../i18n/ui';
 import { testimonials } from '../../data/testimonials';
 import { homeJsonLd } from '../../data/jsonld';
-import { showName, molliePaymentLink, reportPrice } from '../../data/show';
+import { showNames, showTaglines, molliePaymentLink, reportPrice } from '../../data/show';
 import '../../styles/night.css';
 
 const title = 'Free live dream interpretation | Traumtheater';
@@ -16,13 +16,15 @@ const description =
 
 // Testimonials are German renderings; see src/data/testimonials.ts.
 const quotes = testimonials.filter(([name]) => ['Lisa M.', 'Sonja', 'Nicky E.'].includes(name));
+const showName = showNames.en;
+const showTagline = showTaglines.en;
 ---
 
 <Base title={title} description={description} path="/en/" lang="en" jsonLd={homeJsonLd('en')} alternates={pairs.home} variant="night">
   <main class="tn-wrap">
     <section class="tn-hero">
       <div>
-        <div class="tn-eyebrow">{showName} · every week on YouTube</div>
+        <div class="tn-eyebrow">{showName} · {showTagline} · live every week on YouTube</div>
         <h1>Finally understand what your <em>dream</em> is telling you.</h1>
         <p class="tn-sub">Interpreted live, by a real person. Where the apps and dictionaries stop.</p>
         <img class="tn-hero-logo" src="/assets/logo-night.webp" width="1200" height="800"
