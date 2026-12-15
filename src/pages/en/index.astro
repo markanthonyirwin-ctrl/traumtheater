@@ -4,7 +4,6 @@
 import Base from '../../layouts/Base.astro';
 import DreamForm from '../../components/DreamForm.astro';
 import ShowEmbed from '../../components/ShowEmbed.astro';
-import StageHero from '../../components/StageHero.astro';
 import { pairs } from '../../i18n/ui';
 import { testimonials } from '../../data/testimonials';
 import { homeJsonLd } from '../../data/jsonld';
@@ -22,11 +21,18 @@ const showTagline = showTaglines.en;
 ---
 
 <Base title={title} description={description} path="/en/" lang="en" jsonLd={homeJsonLd('en')} alternates={pairs.home} variant="night">
-  <StageHero lang="en" />
   <main class="tn-wrap">
-    <section class="tn-section tn-formsec" aria-labelledby="form-h">
-      <h2 id="form-h">Send me your dream</h2>
-      <p class="tn-lead">Two minutes. Anonymous if you like.</p>
+    <section class="tn-hero">
+      <div>
+        <div class="tn-eyebrow">{showName} · {showTagline}</div>
+        <h1>Finally understand what your <em>dream</em> is telling you.</h1>
+        <p class="tn-sub">Interpreted live, by a real person. Where the apps and dictionaries stop.</p>
+        <img class="tn-hero-logo" src="/assets/logo-night.webp" width="1200" height="800"
+          alt="Traumtheater: a Celtic stone circle with dancing figures at night" />
+        <a class="tn-proof" href="https://www.provenexpert.com/mark-anthony-irwin/" target="_blank" rel="noopener noreferrer">
+          <strong>★★★★★</strong> 12 five-star reviews on ProvenExpert ↗
+        </a>
+      </div>
       <DreamForm lang="en" />
     </section>
 
