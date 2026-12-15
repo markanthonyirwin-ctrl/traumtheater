@@ -2,6 +2,18 @@
 
 This file is read automatically by Claude Code when you open the project. It tells Claude how the site is structured and what to respect when editing.
 
+## December 2026: one-page rebuild (overrides older notes below)
+
+Mark approved these changes on 2026-12-15. Where the sections further down say otherwise, this wins.
+
+- **The homepage (`/` and `/en/`) is a one-pager in the "night" look** (`src/styles/night.css`, `variant="night"` in Base). One action: send a dream for the free weekly show (Traumtheater Live on YouTube) through `components/DreamForm.astro` (Netlify Forms, form name `traum`). Thank-you pages: `/danke/`, `/en/thanks/`.
+- **No WhatsApp or e-mail buttons.** `CtaButtons` now links to the form. Contact details stay in the Impressum.
+- **No "€29 statt €69".** The written report is €29 via a Mollie payment link, secondary to the free show.
+- **Aisling is one credibility line only** on the homepage. No method explanations, timelines or process steps there.
+- **YouTube is the only third-party request, and only after a click** (`components/ShowEmbed.astro`, youtube-nocookie). Show name, episode ID, channel links and the Mollie link live in `src/data/show.ts`.
+- The service pages `/persoenliche-traumdeutung/`, `/schriftliche-traumdeutung/` and their English twins were removed and 301 to the homepages (`netlify.toml`).
+- The editorial look, the articles, blog, example and legal pages are unchanged.
+
 ## Project shape
 
 - **Astro static site.** Rebuilt from client-side React in August 2026.

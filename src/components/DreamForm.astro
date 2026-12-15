@@ -1,0 +1,99 @@
+---
+// The one action on the homepage: send a dream for the show.
+// Handled by Netlify Forms. The form must be in the static HTML for Netlify to
+// detect it at deploy time, which is why it is plain markup with no client JS.
+import type { Lang } from '../i18n/ui';
+
+export interface Props {
+  lang?: Lang;
+  id?: string;
+}
+const { lang = 'de', id = 'traum' } = Astro.props;
+
+const s = {
+  de: {
+    name: 'Vorname',
+    email: 'E-Mail',
+    emailHint: 'Damit ich dir sagen kann, wann dein Traum in der Sendung ist.',
+    dream: 'Dein Traum',
+    dreamPh: 'Erzähl ihn so, wie du ihn erinnerst. Auch Bruchstücke sind gut.',
+    context: 'Wer oder was in deinem Traum ist dir gerade wichtig? (optional)',
+    contextPh: 'Zum Beispiel: meine Schwester',
+    anon: 'Bitte ganz anonym, ohne Vornamen',
+    consent:
+      'Ich bin einverstanden, dass Mark meinen Traum in seiner Sendung vorliest und deutet (mit Vornamen oder anonym) und meine Angaben dafür verarbeitet. Details in der',
+    privacy: 'Datenschutzerklärung',
+    submit: 'Traum einsenden',
+    wink: 'Oder Geld zurück. Ach nee, ist ja kostenlos.',
+    action: '/danke/',
+  },
+  en: {
+    name: 'First name',
+    email: 'Email',
+    emailHint: 'So I can tell you when your dream is on the show.',
+    dream: 'Your dream',
+    dreamPh: 'Tell it the way you remember it. Fragments are fine.',
+    context: 'Who or what in your dream matters most to you right now? (optional)',
+    contextPh: 'For example: my sister',
+    anon: 'Please keep me fully anonymous, no first name',
+    consent:
+      'I agree that Mark may read out and interpret my dream on his show (by first name or anonymously) and process my details for that purpose. Details in the',
+    privacy: 'privacy policy',
+    submit: 'Send your dream',
+    wink: "Or your money back. Oh wait, it's free.",
+    action: '/en/thanks/',
+  },
+}[lang];
+---
+
+<form
+  class="tn-form"
+  id={id}
+  name="traum"
+  method="POST"
+  action={s.action}
+  data-netlify="true"
+  netlify-honeypot="website">
+  <input type="hidden" name="form-name" value="traum" />
+  <input type="hidden" name="sprache" value={lang} />
+  <p class="tn-hp" aria-hidden="true">
+    <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="tn-form-row">
+    <label>
+      <span>{s.name}</span>
+      <input name="vorname" autocomplete="given-name" required />
+    </label>
+    <label>
+      <span>{s.email}</span>
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+  </div>
+  <p class="tn-form-hint">{s.emailHint}</p>
+
+  <label>
+    <span>{s.dream}</span>
+    <textarea name="traum" rows="5" required placeholder={s.dreamPh}></textarea>
+  </label>
+
+  <label>
+    <span>{s.context}</span>
+    <input name="kontext" placeholder={s.contextPh} />
+  </label>
+
+  <label class="tn-check">
+    <input type="checkbox" name="anonym" value="ja" />
+    <span>{s.anon}</span>
+  </label>
+
+  <label class="tn-check">
+    <input type="checkbox" name="einwilligung" value="ja" required />
+    <span>{s.consent} <a href="/datenschutz/">{s.privacy}</a>.</span>
+  </label>
+
+  <div class="tn-form-submit">
+    <button type="submit" class="tn-btn">{s.submit}</button>
+    <span class="tn-wink">{s.wink}</span>
+  </div>
+</form>

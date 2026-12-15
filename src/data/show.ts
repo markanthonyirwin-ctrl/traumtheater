@@ -1,0 +1,24 @@
+/**
+ * Settings for the weekly show and the paid report. Edit these, push, and
+ * Netlify rebuilds. Nothing else needs to change.
+ */
+
+/** Working title. Mark has not picked the final name yet. */
+export const showName = 'Traumtheater Live';
+
+/** Full YouTube channel URL, e.g. 'https://www.youtube.com/@traumtheater'. Empty hides the link. */
+export const youtubeChannelUrl = '';
+
+/** Facebook Page URL. Empty hides the link. */
+export const facebookPageUrl = '';
+
+/**
+ * ID of the episode to show on the homepage: the part after `v=` in a YouTube
+ * link. Empty shows the "first episode this week" card instead.
+ */
+export const latestEpisodeId = '';
+
+/** Mollie payment link for the written report (29 €). Empty hides the pay button. */
+export const molliePaymentLink = '';
+
+export const reportPrice = '29 €';

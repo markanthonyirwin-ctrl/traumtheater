@@ -53,14 +53,6 @@ export interface Alternates {
  */
 export const pairs = {
   home: { de: '/', en: '/en/' },
-  personal: {
-    de: '/persoenliche-traumdeutung/',
-    en: '/en/personal-dream-interpretation/',
-  },
-  written: {
-    de: '/schriftliche-traumdeutung/',
-    en: '/en/written-dream-interpretation/',
-  },
   spiritual: {
     de: '/spirituelle-traumdeutung/',
     en: '/en/spiritual-dream-interpretation/',
@@ -117,24 +109,18 @@ interface Strings {
 export const ui: Record<Lang, Strings> = {
   de: {
     nav: [
-      { href: '/#methode', label: 'Die Methode' },
-      { href: '/#symbole', label: 'Symbole' },
+      { href: '/#show', label: 'Die Sendung' },
       { href: '/beispiel-deutung/', label: 'Beispiel' },
-      { href: '/#angebot', label: 'Angebot' },
-      { href: '/#stimmen', label: 'Stimmen' },
       { href: '/blog/', label: 'Blog' },
-      { href: '/#about', label: 'Über mich' },
     ],
-    navCta: 'Kontakt ✦',
-    navCtaHref: '/#kontakt',
+    navCta: 'Traum einsenden ✦',
+    navCtaHref: '/#traum',
     navBrandHref: '/',
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
     switchTo: 'English',
     switchToAria: 'Switch to English',
     footerService: [
-      { href: '/persoenliche-traumdeutung/', label: 'Persönliche Traumdeutung' },
-      { href: '/schriftliche-traumdeutung/', label: 'Schriftliche Traumdeutung' },
       { href: '/spirituelle-traumdeutung/', label: 'Spirituelle Traumdeutung' },
       { href: '/traeume-von-verstorbenen/', label: 'Träume von Verstorbenen' },
       { href: '/beispiel-deutung/', label: 'Beispiel' },
@@ -153,24 +139,14 @@ export const ui: Record<Lang, Strings> = {
     faqHeading: 'Häufige Fragen',
     ctaHeading: 'Schick mir deinen Traum',
     ctaBody:
-      'Den Traum, so genau du ihn erinnerst, und ein paar Sätze zu deiner aktuellen Lebenssituation. Mehr brauche ich nicht. Einführungsangebot 29 € statt 69 €.',
-    ctaSubline: 'Vertraulich · Persönlich · Schriftlich',
+      'Den Traum, so genau du ihn erinnerst, und ein paar Sätze zu deiner aktuellen Lebenssituation. Mehr brauche ich nicht. Kostenlos in der Sendung, oder schriftlich für 29 €.',
+    ctaSubline: 'Vertraulich · Persönlich · Anonym, wenn du magst',
     relatedLabel: 'Auch interessant',
     relatedAria: 'Weitere Seiten',
     exampleLink: 'Eine Deutung im Original',
     exampleBlurb: 'Eine vollständige Deutung, von Anfang bis Ende.',
     backHome: '← Zurück zur Startseite',
     services: [
-      {
-        href: '/persoenliche-traumdeutung/',
-        label: 'Persönliche Traumdeutung',
-        blurb: 'Deine Deutung, auf deine Lebenssituation bezogen.',
-      },
-      {
-        href: '/schriftliche-traumdeutung/',
-        label: 'Schriftliche Traumdeutung',
-        blurb: 'Warum ein Dokument mehr trägt als ein Gespräch.',
-      },
       {
         href: '/spirituelle-traumdeutung/',
         label: 'Spirituelle Traumdeutung',
@@ -186,7 +162,7 @@ export const ui: Record<Lang, Strings> = {
     ],
     serviceType: 'Traumdeutung',
     offerDescription:
-      'Einführungsangebot, regulärer Preis 69 €. §19 UStG, keine Umsatzsteuer.',
+      '§19 UStG, keine Umsatzsteuer.',
     waButton: '💬 Via WhatsApp',
     emailButton: '✉ Via E-Mail',
     testiAria: 'Stimmen von Klientinnen und Klienten',
@@ -196,29 +172,23 @@ export const ui: Record<Lang, Strings> = {
     blogBack: '← Alle Beiträge',
     postCtaHeading: 'Möchtest du deinen Traum gedeutet haben?',
     postCtaBody:
-      'Ich lese deinen Traum persönlich und schriftlich, nach der Aisling-Methode. Einführungsangebot 29 € statt 69 €.',
+      'Ich lese deinen Traum persönlich und schriftlich, nach der Aisling-Methode. Kostenlos in meiner wöchentlichen Sendung.',
   },
 
   en: {
     nav: [
-      { href: '/en/#method', label: 'The method' },
-      { href: '/en/#symbols', label: 'Symbols' },
+      { href: '/en/#show', label: 'The show' },
       { href: '/en/example-interpretation/', label: 'Example' },
-      { href: '/en/#offer', label: 'Offer' },
-      { href: '/en/#testimonials', label: 'Testimonials' },
       { href: '/en/blog/', label: 'Blog' },
-      { href: '/en/#about', label: 'About me' },
     ],
-    navCta: 'Contact ✦',
-    navCtaHref: '/en/#contact',
+    navCta: 'Send your dream ✦',
+    navCtaHref: '/en/#traum',
     navBrandHref: '/en/',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     switchTo: 'Deutsch',
     switchToAria: 'Auf Deutsch wechseln',
     footerService: [
-      { href: '/en/personal-dream-interpretation/', label: 'Personal dream interpretation' },
-      { href: '/en/written-dream-interpretation/', label: 'Written dream interpretation' },
       { href: '/en/spiritual-dream-interpretation/', label: 'Spiritual dream interpretation' },
       { href: '/en/example-interpretation/', label: 'Example' },
       { href: '/en/blog/', label: 'Blog' },
@@ -238,24 +208,14 @@ export const ui: Record<Lang, Strings> = {
     faqHeading: 'Common questions',
     ctaHeading: 'Send me your dream',
     ctaBody:
-      'The dream, as closely as you remember it, and a few sentences about where you are in your life right now. That is all I need. Introductory offer 29 € instead of 69 €.',
-    ctaSubline: 'Confidential · Personal · In writing',
+      'The dream, as closely as you remember it, and a few sentences about where you are in your life right now. That is all I need. Free on the show, or in writing for 29 €.',
+    ctaSubline: 'Confidential · Personal · Anonymous if you like',
     relatedLabel: 'Also worth reading',
     relatedAria: 'More pages',
     exampleLink: 'A full interpretation',
     exampleBlurb: 'One complete interpretation, from beginning to end.',
     backHome: '← Back to the homepage',
     services: [
-      {
-        href: '/en/personal-dream-interpretation/',
-        label: 'Personal dream interpretation',
-        blurb: 'Your interpretation, tied to your own situation.',
-      },
-      {
-        href: '/en/written-dream-interpretation/',
-        label: 'Written dream interpretation',
-        blurb: 'Why a document carries more than a conversation.',
-      },
       {
         href: '/en/spiritual-dream-interpretation/',
         label: 'Spiritual dream interpretation',
@@ -264,7 +224,7 @@ export const ui: Record<Lang, Strings> = {
     ],
     serviceType: 'Dream interpretation',
     offerDescription:
-      'Introductory offer, regular price 69 €. Small business under §19 UStG, so no VAT is charged.',
+      'Small business under §19 UStG, so no VAT is charged.',
     waButton: '💬 Via WhatsApp',
     emailButton: '✉ Via email',
     testiAria: 'What clients say',
@@ -274,7 +234,7 @@ export const ui: Record<Lang, Strings> = {
     blogBack: '← All posts',
     postCtaHeading: 'Would you like your dream interpreted?',
     postCtaBody:
-      'I read your dream personally and write it up for you, using the Aisling Method. Introductory offer 29 € instead of 69 €.',
+      'I read your dream personally and write it up for you, using the Aisling Method. Free on my weekly show.',
   },
 };
 
