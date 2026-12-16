@@ -127,7 +127,7 @@ const switchHref = withSlash(alternates ? alternates[otherLang] : homePath[other
     {night ? (
     <div class="tn-root">
       <header class="tn-top">
-        <a href={t.navBrandHref} class="tn-top-brand">Traum<span>theater</span></a>
+        <a href={t.navBrandHref} class="tn-top-brand"><span class="tn-wm">Traum<span>theater</span></span><small>{lang === 'de' ? 'Persönliche Traumdeutung' : 'Personal Dream Interpretation'}</small></a>
         <a href={switchHref} class="tn-top-lang" hreflang={otherLang} lang={otherLang} aria-label={t.switchToAria}>
           {t.switchTo}
         </a>

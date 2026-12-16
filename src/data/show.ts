@@ -11,8 +11,8 @@ export const showNames = { de: 'Traumtheater', en: 'Dream Theatre' } as const;
 
 /** The quirky line under the show name. */
 export const showTaglines = {
-  de: 'Jede Woche live auf YouTube. Keine Generalprobe.',
-  en: 'Live on YouTube every week. No dress rehearsal.',
+  de: 'Live-Show jede Woche. Keine Generalprobe.',
+  en: 'Live show every week. No dress rehearsal.',
 } as const;
 
 /** Full YouTube channel URL, e.g. 'https://www.youtube.com/@traumtheater'. Empty hides the link. */

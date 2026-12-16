@@ -32,8 +32,10 @@
   display: flex; justify-content: space-between; align-items: center;
   max-width: 1080px; margin: 0 auto; padding: 18px 20px;
 }
-.tn-top-brand { font-family: var(--tn-serif); font-size: 24px; color: var(--tn-ink) !important; text-decoration: none; }
-.tn-top-brand span { color: var(--tn-gold); }
+.tn-top-brand { font-family: var(--tn-serif); font-size: 48px; line-height: 1; color: var(--tn-ink) !important; text-decoration: none; display: inline-flex; flex-direction: column; }
+.tn-top-brand small { font-family: var(--tn-sans); font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-muted); margin-top: 8px; }
+@media (max-width: 480px) { .tn-top-brand { font-size: 38px; } .tn-top-brand small { font-size: 12px; } }
+.tn-top-brand .tn-wm span { color: var(--tn-gold); }
 .tn-top-lang {
   font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
   border: 1px solid var(--tn-line); border-radius: 999px; padding: 6px 14px;
@@ -151,3 +153,5 @@
 
 /* On phones the form comes straight after the headline; the artwork waits. */
 @media (max-width: 919px) { .tn-hero-logo { display: none; } }
+
+.tn-sub-eyebrow { line-height: 1.8; margin: 20px 0 26px; }
