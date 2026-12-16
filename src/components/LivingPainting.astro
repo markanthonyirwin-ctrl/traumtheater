@@ -1,0 +1,49 @@
+---
+// A still painting that comes alive only when asked: 3 seconds, silent, no
+// autoplay, no loop. The video is not downloaded until the button is pressed,
+// so it costs nothing on page load. Without JS the poster simply stays.
+import type { Lang } from '../i18n/ui';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = {
+  de: { play: 'Bild bewegen', replay: 'Noch einmal', alt: 'Eine weiße Orchidee in einer gravierten Holzschale, deren Rand sich öffnet.' },
+  en: { play: 'Bring it to life', replay: 'Once more', alt: 'A white orchid in an engraved wooden bowl whose rim opens.' },
+}[lang];
+---
+
+<figure class="tn-living" data-living>
+  <video width="356" height="356" muted playsinline preload="none" poster="/assets/art/orchid-awakening-poster.webp"
+    aria-label={s.alt} data-src-webm="/assets/art/orchid-awakening.webm" data-src-mp4="/assets/art/orchid-awakening.mp4"></video>
+  <button type="button" class="tn-living-btn" data-play={s.play} data-replay={s.replay}>
+    <span aria-hidden="true">▶</span> <span data-label>{s.play}</span>
+  </button>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-living]').forEach((fig) => {
+    const video = fig.querySelector('video')!;
+    const btn = fig.querySelector('button')!;
+    const label = btn.querySelector('[data-label]')!;
+    let loaded = false;
+    btn.addEventListener('click', () => {
+      if (!loaded) {
+        for (const [type, key] of [['video/webm', 'srcWebm'], ['video/mp4', 'srcMp4']] as const) {
+          const src = document.createElement('source');
+          src.type = type;
+          src.src = video.dataset[key]!;
+          video.append(src);
+        }
+        video.load();
+        loaded = true;
+      } else {
+        video.currentTime = 0;
+      }
+      fig.dataset.playing = 'true';
+      video.play().catch(() => { fig.dataset.playing = 'false'; });
+    });
+    video.addEventListener('ended', () => {
+      fig.dataset.playing = 'false';
+      label.textContent = btn.dataset.replay ?? '';
+    });
+  });
+</script>

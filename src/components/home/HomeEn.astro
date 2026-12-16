@@ -1,0 +1,138 @@
+---
+// English homepage. Mirrors the German one-pager section for section.
+// British English: Mark is from Cork. Lives in a component so /en/preview/ can
+// render the same page with another hero layout; src/pages/en/index.astro is
+// the real homepage.
+import Base from '../../layouts/Base.astro';
+import DreamForm from '../DreamForm.astro';
+import ShowEmbed from '../ShowEmbed.astro';
+import ShowHero from '../ShowHero.astro';
+import ArtPicture from '../ArtPicture.astro';
+import LivingPainting from '../LivingPainting.astro';
+import { pairs } from '../../i18n/ui';
+import { testimonials } from '../../data/testimonials';
+import { homeJsonLd } from '../../data/jsonld';
+import { art } from '../../data/art';
+import { showNames, molliePaymentLink, reportPrice, heroLayout, heroArt, type HeroLayout, type HeroArt } from '../../data/show';
+import '../../styles/night.css';
+
+export interface Props {
+  layout?: HeroLayout;
+  hero?: HeroArt;
+  noindex?: boolean;
+}
+const { layout = heroLayout, hero = heroArt, noindex = false } = Astro.props;
+// The painting that is not in the hero gets the full-width interlude.
+const interlude = hero === 'encounter' ? 'orchid' : 'encounter';
+
+// Under ~60 / ~155 characters so Google does not cut them off.
+const title = 'Free live dream interpretation | Traumtheater';
+const description =
+  'Send in your dream and have it interpreted live by a real person, not an app. Free on the weekly show, in English and German.';
+
+// Testimonials are German renderings; see src/data/testimonials.ts.
+const quotes = testimonials.filter(([name]) => ['Lisa M.', 'Sonja', 'Nicky E.'].includes(name));
+const showName = showNames.en;
+---
+
+<Base title={title} description={description} path="/en/" lang="en" jsonLd={homeJsonLd('en')} alternates={pairs.home}
+  variant="night" nightHeader={layout === 'banner' ? 'overlay' : 'bar'} noindex={noindex}>
+  <ShowHero lang="en" layout={layout} art={hero} cta="Send your dream" proof="12 five-star reviews on ProvenExpert ↗">
+    <Fragment slot="headline">Finally understand what your <em>dream</em> is telling you.</Fragment>
+    <Fragment slot="sub">Interpreted live, by a real person. Where the apps and dictionaries stop.<br />Or your money back. Oh wait, it's free.</Fragment>
+  </ShowHero>
+
+  <main class="tn-wrap">
+    <section class="tn-section tn-send" aria-labelledby="send">
+      <h2 id="send">Send me your dream</h2>
+      <p class="tn-lead">Free. I read every dream myself.</p>
+      <DreamForm lang="en" />
+    </section>
+
+    <section class="tn-section" aria-labelledby="why">
+      <h2 id="why">You've tried the apps. The dream dictionary.</h2>
+      <p class="tn-lead">What's missing is the human touch.</p>
+      <div class="tn-compare">
+        <div>
+          <h3>The dream app</h3>
+          <p>Gives you an answer that could fit anyone. It never asks who that person in your dream is to you.</p>
+        </div>
+        <div>
+          <h3>The dream dictionary</h3>
+          <p>Hands you single symbols. Putting them together is up to you.</p>
+        </div>
+        <div class="tn-us">
+          <h3>{showName}</h3>
+          <p>Your whole dream, read in context. I ask, you answer in the live chat, and the picture comes together.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <figure class="tn-interlude">
+    <ArtPicture name={interlude} lang="en" sizes="100vw" artDirected widths={[960, 1280, 1536]} />
+    <figcaption>
+      <span class="tn-interlude-title">{art[interlude].title.en}</span>
+      <span>Every dream is a scene. Your subconscious is directing.</span>
+    </figcaption>
+  </figure>
+
+  <main class="tn-wrap">
+    <section class="tn-section" id="show" aria-labelledby="show-h">
+      <h2 id="show-h">What an interpretation sounds like</h2>
+      <p class="tn-lead">Every week I read dreams that people send in, live. If yours is up, you get an email beforehand and can join in the chat.</p>
+      <ShowEmbed lang="en" />
+    </section>
+
+    <section class="tn-section" aria-labelledby="voices">
+      <h2 id="voices">What dreamers say</h2>
+      <div class="tn-quotes">
+        {quotes.map(([name, body]) => (
+          <figure>
+            <blockquote lang="de">{body}</blockquote>
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <a class="tn-seal" href="https://www.provenexpert.com/mark-anthony-irwin/" target="_blank" rel="noopener noreferrer">
+        <img src="/assets/ProvenExpert-Bewertungssiegel.png" alt="ProvenExpert reviews: very good, 100% recommendations" width="140" loading="lazy" />
+      </a>
+    </section>
+
+    <section class="tn-section" aria-labelledby="about">
+      <div class="tn-about">
+        <img src="/assets/mark-portrait-sm.webp" width="160" height="160" alt="Mark Anthony Irwin" loading="lazy" />
+        <div>
+          <h2 id="about">Who reads your dream</h2>
+          <p>I'm Mark, from Cork, living in Kempen since 2015 and working with dreams since 2011. Trained at the Aisling Dream Interpretation School in Ireland.</p>
+          <p>I interpret in English and German. With a sense of humour, and without the mystical fog.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tn-section" aria-labelledby="report">
+      <div class="tn-report">
+        <LivingPainting lang="en" />
+        <div>
+          <h2 id="report">Rather have it now, in writing?</h2>
+          <p>If you'd rather not wait for the show, I'll write you a complete interpretation of your dream, personal and confidential, for {reportPrice}.</p>
+          <div class="tn-btns">
+            {molliePaymentLink && <a class="tn-btn tn-btn--ghost" href={molliePaymentLink} rel="noopener">Order a written interpretation, {reportPrice}</a>}
+            <a class="tn-btn tn-btn--ghost" href="/en/example-interpretation/">See an example</a>
+          </div>
+          <p class="tn-fine">After paying, send me your dream using the form above. Small business under § 19 UStG, so no VAT is charged. Dream interpretation is not medical or psychotherapeutic advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tn-section tn-final">
+      {layout === 'split' && (
+        <ArtPicture name="emblem" lang="en" class="tn-emblem tn-emblem--final" sizes="200px" widths={[240, 400]} />
+      )}
+      <h2>What did you dream last night?</h2>
+      <p class="tn-lead">One short form, two minutes. Anonymous if you like.</p>
+      <a class="tn-btn" href="#traum">Send your dream</a>
+      <p class="tn-fine tn-ai-note">The pictures on this page were made with the help of AI.</p>
+    </section>
+  </main>
+</Base>

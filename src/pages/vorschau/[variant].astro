@@ -1,0 +1,8 @@
+---
+import HomeDe from '../../components/home/HomeDe.astro';
+import { previewPaths } from '../../data/previews';
+export const getStaticPaths = previewPaths;
+const { layout, hero } = Astro.props;
+---
+
+<HomeDe layout={layout} hero={hero} noindex />

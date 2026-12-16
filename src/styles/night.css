@@ -4,19 +4,32 @@
    untouched. */
 
 .tn-root {
-  --tn-bg: #000;
-  --tn-bg-2: #0b0b0b;
-  --tn-card: #111;
-  --tn-ink: #f5ecda;
-  --tn-muted: rgba(245, 236, 218, 0.72);
-  --tn-gold: #d4a84b;
-  --tn-gold-2: #e8c06a;
-  --tn-green: #243d26;
-  --tn-line: rgba(245, 236, 218, 0.14);
+  /* Palette from the designer's "Oneiric Realism" handoff (v1, 16 Dec 2026).
+     Proposed tokens, used as a family: change them here and the page follows. */
+  --tn-midnight: #243447;
+  --tn-dream: #718a9b;
+  --tn-ivory: #e5ddcb;
+  --tn-moss: #65745c;
+  --tn-stone: #96938a;
+  --tn-faded-gold: #c4a36b;
+  --tn-burgundy: #783f46;
+  --tn-charcoal: #292d30;
+
+  /* What the page actually uses. */
+  --tn-bg: #1c2023;            /* deep charcoal, a step darker for the paintings */
+  --tn-bg-2: var(--tn-midnight);
+  --tn-card: var(--tn-charcoal);
+  --tn-ink: var(--tn-ivory);
+  --tn-muted: rgba(229, 221, 203, 0.76);
+  --tn-gold: var(--tn-faded-gold);
+  --tn-gold-2: #d8bd8a;
+  --tn-green: var(--tn-moss);
+  --tn-line: rgba(229, 221, 203, 0.14);
   --tn-serif: 'IM Fell English', Georgia, serif;
   --tn-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 
-  background: #000;
+  position: relative;
+  background: var(--tn-bg);
   color: var(--tn-ink);
   font-family: var(--tn-sans);
   font-size: 18px;
@@ -24,17 +37,29 @@
   min-height: 100vh;
 }
 .tn-root *, .tn-root *::before, .tn-root *::after { box-sizing: border-box; }
+/* Paintings crop around their focal point (src/data/art.ts). */
+.tn-root picture img { object-position: var(--focus, 50% 50%); }
+@media (max-width: 699px) { .tn-root picture img { object-position: var(--focus-p, 50% 50%); } }
 .tn-root a { color: var(--tn-gold-2); }
 .tn-root h1, .tn-root h2 { font-family: var(--tn-serif); font-weight: 400; line-height: 1.15; margin: 0; }
 
 /* Top bar: brand and language only */
 .tn-top {
   display: flex; justify-content: space-between; align-items: center;
-  max-width: 1080px; margin: 0 auto; padding: 18px 20px;
+  max-width: 1180px; margin: 0 auto; padding: 18px 20px;
 }
-.tn-top-brand { font-family: var(--tn-serif); font-size: 48px; line-height: 1; color: var(--tn-ink) !important; text-decoration: none; display: inline-flex; flex-direction: column; }
-.tn-top-brand small { font-family: var(--tn-sans); font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-muted); margin-top: 8px; }
-@media (max-width: 480px) { .tn-top-brand { font-size: 38px; } .tn-top-brand small { font-size: 12px; } }
+/* Over the full-width banner: no brand (the banner carries it), just the switch. */
+.tn-top--overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 3; max-width: none; }
+.tn-top--overlay .tn-top-lang { background: rgba(28, 32, 35, 0.55); backdrop-filter: blur(4px); }
+.tn-top-brand { display: inline-flex; align-items: center; gap: 14px; color: var(--tn-ink) !important; text-decoration: none; }
+.tn-mark { width: 52px; height: 52px; flex: none; color: var(--tn-gold); }
+.tn-top-words { display: inline-flex; flex-direction: column; font-family: var(--tn-serif); font-size: 40px; line-height: 1; }
+.tn-top-words small { font-family: var(--tn-sans); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-muted); margin-top: 7px; }
+@media (max-width: 480px) {
+  .tn-top-words { font-size: 31px; } .tn-top-words small { font-size: 11px; }
+  .tn-mark { width: 40px; height: 40px; }
+  .tn-top-brand { gap: 10px; }
+}
 .tn-top-brand .tn-wm span { color: var(--tn-gold); }
 .tn-top-lang {
   font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
@@ -46,16 +71,74 @@
 .tn-section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 18px; text-align: center; }
 .tn-lead { color: var(--tn-muted); text-align: center; max-width: 640px; margin: 0 auto 32px; }
 
-/* Hero */
-.tn-hero { display: grid; gap: 32px; grid-template-columns: 1fr; padding: 16px 0 56px; }
-@media (min-width: 920px) { .tn-hero { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 32px; } }
-.tn-eyebrow { font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-gold); margin-bottom: 14px; }
-.tn-hero h1 { font-size: clamp(38px, 6vw, 60px); }
-.tn-hero h1 em { font-style: normal; color: var(--tn-gold); }
-.tn-sub { font-size: 21px; color: var(--tn-muted); margin: 18px 0 22px; }
-.tn-hero-logo { width: 100%; max-width: 460px; height: auto; display: block; margin-top: 8px; opacity: 0.95; border-radius: 6px; }
-.tn-proof { display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--tn-muted); text-decoration: none; margin-top: 18px; }
+.tn-eyebrow { font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-gold); margin: 0 0 14px; }
+.tn-root h1 { font-size: clamp(38px, 5.4vw, 64px); }
+.tn-root h1 em { font-style: normal; color: var(--tn-gold); }
+.tn-hero-sub { font-size: 19px; color: var(--tn-muted); margin: 18px 0 26px; max-width: 34em; }
+.tn-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.tn-proof { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: var(--tn-muted) !important; text-decoration: none; }
 .tn-proof strong { color: var(--tn-gold-2); letter-spacing: 0.1em; }
+
+/* Hero A, "banner": the painting fills the first screen, emblem and live
+   wordmark at the top, headline and button at the bottom. */
+.tn-banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; min-height: min(100svh, 940px);
+}
+.tn-banner-art, .tn-banner-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+}
+.tn-banner::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 48% at 50% 0%, rgba(28, 32, 35, 0.82), transparent 72%),
+    linear-gradient(to bottom, rgba(28, 32, 35, 0.35) 0%, rgba(28, 32, 35, 0) 32%, rgba(28, 32, 35, 0.2) 52%, rgba(28, 32, 35, 0.88) 80%, var(--tn-bg) 100%);
+}
+.tn-banner-inner {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 20px 56px;
+}
+.tn-lockup { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.tn-emblem img {
+  display: block; width: 168px; height: 168px; object-fit: cover; border-radius: 50%;
+  border: 1px solid rgba(196, 163, 107, 0.7); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.tn-lockup-name {
+  font-family: var(--tn-serif); font-size: clamp(44px, 6vw, 76px); line-height: 1; margin: 12px 0 0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.tn-lockup-name span { color: var(--tn-gold); }
+.tn-lockup-tag {
+  margin: 6px 0 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--tn-ivory); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+.tn-banner-copy { max-width: 660px; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55); }
+.tn-banner-copy .tn-hero-sub { color: rgba(229, 221, 203, 0.9); }
+@media (max-width: 699px) {
+  .tn-banner { min-height: 100svh; }
+  .tn-emblem img { width: 112px; height: 112px; }
+  .tn-banner-inner { padding-top: 60px; padding-bottom: 36px; }
+  .tn-lockup-tag { font-size: 12px; letter-spacing: 0.14em; }
+}
+
+/* Hero B, "split": words on one side, the painting hung like a gallery piece. */
+.tn-split {
+  display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center;
+  max-width: 1180px; margin: 0 auto; padding: 8px 20px 64px;
+}
+.tn-split-art { margin: 0; position: relative; order: -1; }
+.tn-split-art img {
+  display: block; width: 100%; height: auto; border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--tn-line), 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.tn-split-art::after {
+  content: ''; position: absolute; inset: 10px; border: 1px solid rgba(196, 163, 107, 0.45); pointer-events: none;
+}
+@media (min-width: 920px) {
+  .tn-split { grid-template-columns: 5fr 7fr; gap: 56px; padding-top: 32px; }
+  .tn-split h1 { font-size: clamp(40px, 4vw, 56px); }
+  .tn-split-art { order: 0; }
+}
 
 /* Form */
 .tn-form {
@@ -66,7 +149,7 @@
 .tn-form label > span { color: var(--tn-muted); }
 .tn-form input:not([type="checkbox"]), .tn-form textarea {
   width: 100%; font: inherit; font-size: 17px; color: var(--tn-ink);
-  background: #000; border: 1px solid rgba(245, 236, 218, 0.25); border-radius: 8px; padding: 12px 14px;
+  background: var(--tn-bg); border: 1px solid rgba(229, 221, 203, 0.25); border-radius: 8px; padding: 12px 14px;
 }
 .tn-form input:focus, .tn-form textarea:focus { outline: 2px solid var(--tn-gold); outline-offset: 1px; }
 .tn-form textarea { resize: vertical; min-height: 130px; }
@@ -81,7 +164,7 @@
 
 .tn-btn {
   display: inline-block; font: inherit; font-weight: 600; font-size: 18px; letter-spacing: 0.04em;
-  background: var(--tn-gold); color: #1a0e04 !important; border: 0; border-radius: 999px;
+  background: var(--tn-gold); color: #1c1a16 !important; border: 0; border-radius: 999px;
   padding: 14px 28px; cursor: pointer; text-decoration: none;
   transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -95,13 +178,13 @@
 .tn-compare > div { border: 1px solid var(--tn-line); border-radius: 12px; padding: 22px; }
 .tn-compare h3 { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tn-muted); margin: 0 0 8px; font-weight: 600; }
 .tn-compare p { margin: 0; }
-.tn-compare .tn-us { border-color: var(--tn-gold); background: rgba(212, 168, 75, 0.08); }
+.tn-compare .tn-us { border-color: var(--tn-gold); background: rgba(196, 163, 107, 0.08); }
 .tn-compare .tn-us h3 { color: var(--tn-gold); }
 
 /* Video */
 .tn-video {
   position: relative; aspect-ratio: 16 / 9; max-width: 820px; margin: 0 auto;
-  border-radius: 14px; overflow: hidden; background: #000 url('/assets/logo-night.webp') center / cover no-repeat;
+  border-radius: 14px; overflow: hidden; background: var(--tn-midnight) url('/assets/logo-night.webp') center / cover no-repeat;
   border: 1px solid var(--tn-line);
 }
 .tn-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -112,7 +195,7 @@
 .tn-video-play small { font-size: 13px; color: var(--tn-muted); }
 .tn-video-icon {
   display: grid; place-content: center; width: 72px; height: 72px; margin: 0 auto;
-  border-radius: 50%; background: var(--tn-gold); color: #1a0e04; font-size: 28px;
+  border-radius: 50%; background: var(--tn-gold); color: #1c1a16; font-size: 28px;
 }
 .tn-video--soon { display: grid; place-content: center; text-align: center; padding: 24px; }
 .tn-video--soon::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.75); }
@@ -134,10 +217,13 @@
 @media (min-width: 640px) { .tn-about { grid-template-columns: 160px 1fr; } }
 .tn-about img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 2px solid var(--tn-gold); }
 .tn-about p { margin: 0 0 10px; }
+.tn-about h2 { text-align: left; font-size: 30px; margin-bottom: 10px; }
 
 /* Paid report */
-.tn-report { text-align: center; max-width: 640px; margin: 0 auto; }
-.tn-report .tn-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+.tn-report { display: grid; gap: 28px; align-items: center; max-width: 900px; margin: 0 auto; }
+.tn-report h2 { text-align: left; }
+.tn-report .tn-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+@media (min-width: 760px) { .tn-report { grid-template-columns: 300px 1fr; gap: 48px; } }
 .tn-fine { font-size: 14px; color: var(--tn-muted); margin-top: 16px; }
 
 .tn-final { text-align: center; }
@@ -151,7 +237,46 @@
 .tn-thanks { text-align: center; max-width: 620px; margin: 0 auto; padding: 80px 20px; }
 .tn-thanks h1 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 18px; }
 
-/* On phones the form comes straight after the headline; the artwork waits. */
-@media (max-width: 919px) { .tn-hero-logo { display: none; } }
 
-.tn-sub-eyebrow { line-height: 1.8; margin: 20px 0 26px; }
+/* The form gets its own stage: a midnight band, full width. */
+.tn-send {
+  background: var(--tn-midnight); border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--tn-midnight); clip-path: inset(0 -100vmax);
+}
+.tn-send .tn-form { max-width: 760px; margin: 0 auto; }
+
+/* Full-width painting between sections, gallery rhythm. */
+.tn-interlude { margin: 0; }
+.tn-interlude img { display: block; width: 100%; height: clamp(320px, 52vw, 720px); object-fit: cover; }
+@media (max-width: 699px) { .tn-interlude img { height: auto; aspect-ratio: 4 / 5; } }
+.tn-interlude figcaption {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline;
+  max-width: 1080px; margin: 0 auto; padding: 14px 20px 0; color: var(--tn-muted); font-size: 16px;
+}
+.tn-interlude-title { font-family: var(--tn-serif); font-size: 22px; color: var(--tn-gold-2); }
+
+/* The painting that moves only when asked (components/LivingPainting.astro). */
+.tn-living { margin: 0; position: relative; max-width: 300px; justify-self: center; }
+.tn-living video {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 3px; background: var(--tn-card);
+  box-shadow: 0 0 0 1px var(--tn-line), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.tn-living-btn {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  font: inherit; font-size: 15px; color: var(--tn-ink); cursor: pointer; white-space: nowrap;
+  background: rgba(28, 32, 35, 0.78); border: 1px solid var(--tn-gold); border-radius: 999px; padding: 8px 16px;
+}
+.tn-living-btn:hover, .tn-living-btn:focus-visible { background: var(--tn-midnight); }
+.tn-living[data-playing="true"] .tn-living-btn { opacity: 0; pointer-events: none; }
+
+/* Split layout: the emblem returns once, above the last call to action. */
+.tn-emblem--final { display: flex; justify-content: center; margin-bottom: 22px; }
+.tn-emblem--final img { width: 160px; height: 160px; }
+.tn-ai-note { margin-top: 40px; }
+
+.tn-root :focus-visible { outline: 2px solid var(--tn-gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-root *, .tn-root *::before, .tn-root *::after { transition: none !important; animation: none !important; }
+  .tn-btn:hover { transform: none; }
+}

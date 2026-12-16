@@ -31,3 +31,23 @@ export const latestEpisodeId = '';
 export const molliePaymentLink = '';
 
 export const reportPrice = '29 €';
+
+/* ------------------------------------------------------------------------
+ * Look of the homepage hero (December 2026, "Oneiric Realism" art).
+ * Still in design: change these two lines, push, and the homepages follow.
+ * Deploy previews also build /vorschau/a/, /vorschau/b/ (and /en/preview/…)
+ * so both layouts can be compared side by side. Production never builds them.
+ * --------------------------------------------------------------------- */
+
+/**
+ * 'banner': full-width painting, the stone-circle emblem and the live
+ *           wordmark sit on top of it, headline and button over the art.
+ * 'split':  headline and button on one side, painting on the other, the
+ *           simple stone-circle mark and the live wordmark in the top bar.
+ */
+export type HeroLayout = 'banner' | 'split';
+export const heroLayout: HeroLayout = 'banner';
+
+/** Which painting leads the hero. Files live in src/assets/art/. */
+export type HeroArt = 'encounter' | 'orchid';
+export const heroArt: HeroArt = 'encounter';
