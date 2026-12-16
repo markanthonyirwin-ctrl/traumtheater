@@ -95,6 +95,48 @@ The URL is the filename: `meine-datei.md` → `/blog/meine-datei`. Set `draft: t
 
 Either way there is no manual build step — but the file does have to reach GitHub. Astro is a static generator, so the site is rebuilt on every push; "no rebuild" is not possible, only "no *manual* rebuild".
 
+## Adding an interpreted dream
+
+Each interpreted dream is its own illustrated page: `/traumdeutungen/<slug>/`
+(German) and `/en/dream-interpretations/<slug>/` (English). Added December 2026
+from the designer's "Oneiric Realism" handoff, section 05: title, large 3:2
+painting, the dream as told, subject matter, I AM / I NEED, interpretation.
+The paintings belong here, one per dream. They are not homepage backgrounds.
+
+1. Put the painting (3:2 landscape, any size, ideally 1536×1024) in
+   `src/assets/dreams/`. The build makes the AVIF/WebP sizes and the social
+   preview itself.
+2. Add `src/content/dreams/<slug>.md` (German) and/or
+   `src/content/dreams-en/<slug>.md` (English):
+
+```yaml
+---
+title: 'Die Orchidee im hölzernen Gefäß'
+summary: 'One or two sentences: listing, meta description, WhatsApp preview.'
+pubDate: 2026-12-16
+image: ../../assets/dreams/orchid.jpg
+imageAlt: 'Gemälde: what the painting shows, for screen readers.'
+dream: |
+  The dream as the dreamer told it. Blank line = new paragraph.
+subject: 'What the dream is really about.'
+iAm: 'I am …'
+iNeed: 'I need …'
+altSlug: 'orchid-in-the-wooden-vessel'   # optional, set on both or neither
+sample: false                            # true = placeholder, noindex, not in sitemap
+clip:                                    # optional living painting, files in public/
+  webm: /assets/dreams/x.webm
+  mp4: /assets/dreams/x.mp4
+  poster: /assets/dreams/x-poster.webp
+  alt: 'What happens in the clip.'
+---
+The interpretation, in ordinary Markdown.
+```
+
+The two posts marked `sample: true` carry placeholder text. While every dream
+is a sample, the listing pages are noindex and out of the sitemap too. Styling
+lives in `src/styles/dreams.css` with the designer's palette (midnight, ivory,
+faded gold, charcoal, moss, burgundy); fonts stay the site's two families.
+
 ## House style
 
 - **Language:** German-first. Warm, grounded, not mystical-woo. Mark studied the Aisling method in Ireland — it's a named tradition, not vague spirituality.

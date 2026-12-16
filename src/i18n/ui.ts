@@ -67,6 +67,7 @@ export const pairs = {
   },
   example: { de: '/beispiel-deutung/', en: '/en/example-interpretation/' },
   blog: { de: '/blog/', en: '/en/blog/' },
+  dreams: { de: '/traumdeutungen/', en: '/en/dream-interpretations/' },
 } satisfies Record<string, Alternates>;
 
 interface Strings {
@@ -112,6 +113,19 @@ interface Strings {
   blogBack: string;
   postCtaHeading: string;
   postCtaBody: string;
+  // Dream interpretations (listing + detail)
+  dreamBase: string;
+  dreamsBack: string;
+  dreamLabel: string;
+  dreamSubject: string;
+  dreamIAm: string;
+  dreamINeed: string;
+  dreamInterpretation: string;
+  dreamRead: string;
+  dreamSample: string;
+  dreamsEmpty: string;
+  clipPlay: string;
+  clipReplay: string;
 }
 
 export const ui: Record<Lang, Strings> = {
@@ -138,6 +152,7 @@ export const ui: Record<Lang, Strings> = {
       { href: '/spirituelle-traumdeutung/', label: 'Spirituelle Traumdeutung' },
       { href: '/traeume-von-verstorbenen/', label: 'Träume von Verstorbenen' },
       { href: '/beispiel-deutung/', label: 'Beispiel' },
+      { href: '/traumdeutungen/', label: 'Gedeutete Träume' },
       { href: '/blog/', label: 'Blog' },
     ],
     footerLegal: [
@@ -197,6 +212,19 @@ export const ui: Record<Lang, Strings> = {
     postCtaHeading: 'Möchtest du deinen Traum gedeutet haben?',
     postCtaBody:
       'Ich lese deinen Traum persönlich und schriftlich, nach der Aisling-Methode. Einführungsangebot 29 € statt 69 €.',
+    dreamBase: '/traumdeutungen',
+    dreamsBack: '← Alle gedeuteten Träume',
+    dreamLabel: 'Der Traum',
+    dreamSubject: 'Worum es geht',
+    dreamIAm: 'Ich bin',
+    dreamINeed: 'Ich brauche',
+    dreamInterpretation: 'Die Deutung',
+    dreamRead: 'Zur Deutung',
+    dreamSample:
+      'Beispielseite: Das Gemälde ist echt. Traumtext und Deutung sind Platzhalter und werden noch ersetzt.',
+    dreamsEmpty: 'Noch keine gedeuteten Träume.',
+    clipPlay: 'Bild bewegen',
+    clipReplay: 'Noch einmal',
   },
 
   en: {
@@ -221,6 +249,7 @@ export const ui: Record<Lang, Strings> = {
       { href: '/en/written-dream-interpretation/', label: 'Written dream interpretation' },
       { href: '/en/spiritual-dream-interpretation/', label: 'Spiritual dream interpretation' },
       { href: '/en/example-interpretation/', label: 'Example' },
+      { href: '/en/dream-interpretations/', label: 'Interpreted dreams' },
       { href: '/en/blog/', label: 'Blog' },
     ],
     // These point at the German legal pages on purpose. The German text is the
@@ -275,6 +304,19 @@ export const ui: Record<Lang, Strings> = {
     postCtaHeading: 'Would you like your dream interpreted?',
     postCtaBody:
       'I read your dream personally and write it up for you, using the Aisling Method. Introductory offer 29 € instead of 69 €.',
+    dreamBase: '/en/dream-interpretations',
+    dreamsBack: '← All interpreted dreams',
+    dreamLabel: 'The dream',
+    dreamSubject: 'Subject matter',
+    dreamIAm: 'I am',
+    dreamINeed: 'I need',
+    dreamInterpretation: 'The interpretation',
+    dreamRead: 'Read the interpretation',
+    dreamSample:
+      'Sample page: the painting is real. The dream text and the interpretation are placeholders and will be replaced.',
+    dreamsEmpty: 'No interpreted dreams yet.',
+    clipPlay: 'Bring it to life',
+    clipReplay: 'Once more',
   },
 };
 

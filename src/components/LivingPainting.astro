@@ -1,0 +1,56 @@
+---
+// A painting that moves only when asked: a short silent clip, no autoplay, no
+// loop. The video file is not downloaded until the button is pressed, so it
+// costs nothing on page load. Without JS, or if playback fails, the poster
+// simply stays. Used on dream pages whose front matter has a `clip`.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  webm: string;
+  mp4: string;
+  poster: string;
+  alt: string;
+}
+const { lang, webm, mp4, poster, alt } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<figure class="dr-living" data-living>
+  <video width="356" height="356" muted playsinline preload="none" poster={poster}
+    aria-label={alt} data-src-webm={webm} data-src-mp4={mp4}></video>
+  <button type="button" class="dr-living-btn" data-replay={t.clipReplay}>
+    <span aria-hidden="true">▶</span> <span data-label>{t.clipPlay}</span>
+  </button>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-living]').forEach((fig) => {
+    const video = fig.querySelector('video')!;
+    const btn = fig.querySelector('button')!;
+    const label = btn.querySelector('[data-label]')!;
+    let loaded = false;
+    btn.addEventListener('click', () => {
+      if (!loaded) {
+        for (const [type, key] of [['video/webm', 'srcWebm'], ['video/mp4', 'srcMp4']] as const) {
+          const source = document.createElement('source');
+          source.type = type;
+          source.src = video.dataset[key]!;
+          video.append(source);
+        }
+        video.load();
+        loaded = true;
+      } else {
+        video.currentTime = 0;
+      }
+      fig.dataset.playing = 'true';
+      video.play().catch(() => { fig.dataset.playing = 'false'; });
+    });
+    video.addEventListener('ended', () => {
+      fig.dataset.playing = 'false';
+      label.textContent = btn.dataset.replay ?? '';
+    });
+    // Pause when scrolled away, as the design brief asks.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !video.paused) video.pause(); }).observe(video);
+  });
+</script>

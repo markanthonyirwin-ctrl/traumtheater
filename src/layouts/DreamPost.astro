@@ -1,0 +1,121 @@
+---
+// One interpreted dream, shared by /traumdeutungen/[slug] and
+// /en/dream-interpretations/[slug]. Order follows the designer's brief
+// (Visual Handoff, section 05): title, large painting, then the dream as told,
+// what it is about, I AM / I NEED, and the interpretation.
+import Base from './Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import DreamPicture from '../components/DreamPicture.astro';
+import LivingPainting from '../components/LivingPainting.astro';
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, dateLocale, site, type Lang, type Alternates } from '../i18n/ui';
+import '../styles/dreams.css';
+
+export interface Props {
+  lang: Lang;
+  post: CollectionEntry<'dreams'> | CollectionEntry<'dreamsEn'>;
+}
+
+const { lang, post } = Astro.props;
+const d = post.data;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+
+const base = t.dreamBase;
+const otherBase = useTranslations(lang === 'de' ? 'en' : 'de').dreamBase;
+const path = `${base}/${post.id}`;
+const alternates: Alternates | undefined = d.altSlug
+  ? lang === 'de'
+    ? { de: path, en: `${otherBase}/${d.altSlug}` }
+    : { de: `${otherBase}/${d.altSlug}`, en: path }
+  : undefined;
+
+// The painting doubles as the WhatsApp / social preview and the JSON-LD image.
+const social = await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 78 });
+const socialUrl = new URL(social.src, site).href;
+
+const fmt = (x: Date) =>
+  x.toLocaleDateString(dateLocale[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+const paragraphs = d.dream.trim().split(/\n\s*\n/);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.summary,
+    datePublished: d.pubDate.toISOString(),
+    ...(d.updatedDate && { dateModified: d.updatedDate.toISOString() }),
+    inLanguage: lang,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${site}${path}/` },
+    author: { '@type': 'Person', name: 'Mark Anthony Irwin', '@id': `${site}/#person` },
+    publisher: { '@id': `${site}/#business` },
+    image: socialUrl,
+  },
+];
+---
+
+<Base
+  title={d.title}
+  description={d.summary}
+  path={path}
+  jsonLd={jsonLd}
+  lang={lang}
+  alternates={alternates}
+  image={socialUrl}
+  noindex={d.sample}>
+  <article class="dr-page dr-post">
+    <header class="dr-head">
+      <p class="dr-date"><time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time></p>
+      <h1>{d.title}</h1>
+      <p class="dr-lead">{d.summary}</p>
+    </header>
+
+    <figure class="dr-hero">
+      <DreamPicture src={d.image} alt={d.imageAlt} priority
+        sizes="(min-width: 1180px) 1100px, calc(100vw - 2rem)" />
+    </figure>
+
+    <div class="dr-text">
+      {d.sample && <p class="dr-sample" role="note">{t.dreamSample}</p>}
+
+      <section class="dr-dream" aria-labelledby="dr-dream-h">
+        <h2 id="dr-dream-h" class="dr-label">{t.dreamLabel}</h2>
+        <blockquote>{paragraphs.map((p) => <p>{p}</p>)}</blockquote>
+      </section>
+
+      <section aria-labelledby="dr-subject-h">
+        <h2 id="dr-subject-h" class="dr-label">{t.dreamSubject}</h2>
+        <p>{d.subject}</p>
+      </section>
+
+      <div class="dr-iam">
+        <section aria-labelledby="dr-iam-h">
+          <h2 id="dr-iam-h" class="dr-label">{t.dreamIAm}</h2>
+          <p>{d.iAm}</p>
+        </section>
+        <section aria-labelledby="dr-ineed-h">
+          <h2 id="dr-ineed-h" class="dr-label">{t.dreamINeed}</h2>
+          <p>{d.iNeed}</p>
+        </section>
+      </div>
+
+      <section class="dr-interp" aria-labelledby="dr-interp-h">
+        <h2 id="dr-interp-h" class="dr-label">{t.dreamInterpretation}</h2>
+        <div class="tt-post-body"><Content /></div>
+      </section>
+
+      {d.clip && <LivingPainting lang={lang} {...d.clip} />}
+
+      <aside class="tt-post-cta">
+        <h2 class="dr-cta-h">{t.postCtaHeading}</h2>
+        <p>{t.postCtaBody}</p>
+        <CtaButtons center={true} lang={lang} />
+      </aside>
+
+      <p class="dr-back"><a href={`${base}/`}>{t.dreamsBack}</a></p>
+    </div>
+  </article>
+</Base>

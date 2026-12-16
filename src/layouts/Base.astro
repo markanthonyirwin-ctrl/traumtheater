@@ -27,6 +27,8 @@ export interface Props {
    * what we want, since Google drops hreflang that does not point back.
    */
   alternates?: Alternates;
+  /** Absolute URL of the social preview image. Defaults to the logo. */
+  image?: string;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   noindex = false,
   lang = 'de',
   alternates,
+  image,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -58,7 +61,7 @@ const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const abs = (p: string) => new URL(withSlash(p), site).href;
 
 const canonical = abs(path);
-const ogImage = `${site}/assets/logo.png`;
+const ogImage = image ?? `${site}/assets/logo.png`;
 
 const otherLang: Lang = lang === 'de' ? 'en' : 'de';
 // With no counterpart, the switcher still works: it lands on the other
