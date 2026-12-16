@@ -101,7 +101,7 @@
 /* Video */
 .tn-video {
   position: relative; aspect-ratio: 16 / 9; max-width: 820px; margin: 0 auto;
-  border-radius: 14px; overflow: hidden; background: #000 url('/assets/logo-night.webp') center / cover no-repeat;
+  border-radius: 14px; overflow: hidden; background: #000 url('/assets/emblem-night.webp') center / cover no-repeat;
   border: 1px solid var(--tn-line);
 }
 .tn-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -155,3 +155,10 @@
 @media (max-width: 919px) { .tn-hero-logo { display: none; } }
 
 .tn-sub-eyebrow { line-height: 1.8; margin: 20px 0 26px; }
+
+/* New painted emblem (designer draft, Dec 2026): lettering cut off, the name
+   stays live text. Medallion beside the wordmark; full emblem in the hero. */
+.tn-top-brand { display: inline-grid !important; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 16px; align-items: center; }
+.tn-top-emblem { grid-row: 1 / span 2; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--tn-gold); box-shadow: 0 0 24px rgba(212, 168, 75, 0.25); }
+@media (max-width: 480px) { .tn-top-emblem { width: 44px; height: 44px; } .tn-top-brand { column-gap: 10px; font-size: 32px !important; } .tn-top-brand small { font-size: 10px; } }
+.tn-hero-logo { opacity: 1; border-radius: 0; }
