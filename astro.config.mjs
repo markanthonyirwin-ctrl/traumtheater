@@ -18,7 +18,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/vorschau/') && !page.includes('/en/preview/') && !page.includes('/404') && !page.includes('/danke/') && !page.includes('/en/thanks/'),
+      filter: (page) => !page.includes('/404') && !page.includes('/danke/') && !page.includes('/en/thanks/'),
     }),
   ],
 });

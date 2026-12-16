@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import BrandMark from '../components/BrandMark.astro';
 import {
   useTranslations,
   ogLocale,
@@ -33,12 +32,6 @@ export interface Props {
    * brand and the language switch. Everything else keeps the editorial look.
    */
   variant?: 'editorial' | 'night';
-  /**
-   * Night look only. 'bar': stone-circle mark and live wordmark in the top bar.
-   * 'overlay': the bar floats over a full-width hero banner that carries the
-   * emblem and wordmark itself, so the bar shows just the language switch.
-   */
-  nightHeader?: 'bar' | 'overlay';
 }
 
 const {
@@ -52,7 +45,6 @@ const {
   lang = 'de',
   alternates,
   variant = 'editorial',
-  nightHeader = 'bar',
 } = Astro.props;
 const night = variant === 'night';
 
@@ -86,7 +78,7 @@ const switchHref = withSlash(alternates ? alternates[otherLang] : homePath[other
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content={night ? '#1c2023' : '#1a0e04'} />
+    <meta name="theme-color" content="#1a0e04" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -128,19 +120,14 @@ const switchHref = withSlash(alternates ? alternates[otherLang] : homePath[other
       <script type="application/ld+json" set:html={JSON.stringify(block)} />
     ))}
 
-    <style is:inline set:html={`html, body { margin: 0; padding: 0; background: ${night ? '#1c2023' : '#e8d5a8'}; }`} />
+    <style is:inline set:html={`html, body { margin: 0; padding: 0; background: ${night ? '#000' : '#e8d5a8'}; }`} />
   </head>
 
   <body>
     {night ? (
     <div class="tn-root">
-      <header class={nightHeader === 'overlay' ? 'tn-top tn-top--overlay' : 'tn-top'}>
-        {nightHeader === 'overlay' ? <span /> : (
-        <a href={t.navBrandHref} class="tn-top-brand">
-          <BrandMark />
-          <span class="tn-top-words"><span class="tn-wm">Traum<span>theater</span></span><small>{lang === 'de' ? 'Persönliche Traumdeutung' : 'Personal Dream Interpretation'}</small></span>
-        </a>
-        )}
+      <header class="tn-top">
+        <a href={t.navBrandHref} class="tn-top-brand"><span class="tn-wm">Traum<span>theater</span></span><small>{lang === 'de' ? 'Persönliche Traumdeutung' : 'Personal Dream Interpretation'}</small></a>
         <a href={switchHref} class="tn-top-lang" hreflang={otherLang} lang={otherLang} aria-label={t.switchToAria}>
           {t.switchTo}
         </a>

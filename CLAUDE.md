@@ -14,16 +14,6 @@ Mark approved these changes on 2026-12-15. Where the sections further down say o
 - The service pages `/persoenliche-traumdeutung/`, `/schriftliche-traumdeutung/` and their English twins were removed and 301 to the homepages (`netlify.toml`).
 - The editorial look, the articles, blog, example and legal pages are unchanged.
 
-### Art direction "Oneiric Realism" (December 2026, still in design)
-
-- **Hero layout and painting are two lines in `src/data/show.ts`** (`heroLayout`: `'banner'` or `'split'`; `heroArt`: `'encounter'` or `'orchid'`). The homepages themselves live in `components/home/HomeDe.astro` / `HomeEn.astro`; `pages/index.astro` and `pages/en/index.astro` just render them.
-- **Deploy previews also build `/vorschau/{a,b,a-orchidee,b-orchidee}/` and `/en/preview/…`** to compare layouts. They are skipped when Netlify's `CONTEXT` is `production`, are noindex, and are filtered out of the sitemap.
-- **Paintings live in `src/assets/art/`** and are registered with alt text in `src/data/art.ts`; the build makes AVIF/WebP sizes. Each hero painting has a hand-cropped `-portrait` file for phones. Swap a painting by replacing the file with the same name.
-- **The painted emblem has its lettering cropped off** (`emblem.jpg`); the name is always live text. The painted original says "Dream Theater" (band spelling), the site uses "Traumtheater" / "Dream Theatre".
-- **`public/assets/brand/mark.svg` is a placeholder** for the designer's simplified vector mark; it is inlined in the top bar by `components/BrandMark.astro`. Replace the file, keep the name.
-- Palette tokens from the designer handoff sit at the top of `night.css`. Motion: only `components/LivingPainting.astro`, which loads its 3 s video on a click, never autoplays and never loops.
-- Headline, tagline and button stay live HTML over or beside the art. Never bake text into a hero image.
-
 ## Project shape
 
 - **Astro static site.** Rebuilt from client-side React in August 2026.
