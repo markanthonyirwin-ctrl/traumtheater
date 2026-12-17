@@ -73,3 +73,8 @@
   to = "/en/"
   status = 301
   force = true
+
+# The dream form (components/DreamForm.astro, form name "traum") is handled by
+# Netlify Forms. Form detection must be switched on in the Netlify UI
+# (Forms → Enable form detection), and a deploy made after that, or every
+# submission is answered with a 404 "page not found".
