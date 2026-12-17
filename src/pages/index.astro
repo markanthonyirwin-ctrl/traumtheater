@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import DreamForm from '../components/DreamForm.astro';
 import ShowEmbed from '../components/ShowEmbed.astro';
+import PhoneBar from '../components/PhoneBar.astro';
 import { pairs } from '../i18n/ui';
 import { testimonials } from '../data/testimonials';
 import { homeJsonLd } from '../data/jsonld';
@@ -41,9 +42,11 @@ const showTagline = showTaglines.de;
       <DreamForm lang="de" />
     </section>
 
-    <section class="tn-section" aria-labelledby="warum">
-      <h2 id="warum">Du hast die Apps probiert. Das Traumlexikon.</h2>
-      <p class="tn-lead tn-lead-gold">Was fehlt, ist das Menschliche.</p>
+    <section class="tn-section tn-split tn-why" aria-labelledby="warum">
+      <div class="tn-split-head">
+        <h2 id="warum">Du hast die Apps probiert. Das Traumlexikon.</h2>
+        <p class="tn-lead tn-lead-gold">Was fehlt, ist das Menschliche.</p>
+      </div>
       <div class="tn-compare">
         <div>
           <h3>Die Traum-App</h3>
@@ -60,17 +63,19 @@ const showTagline = showTaglines.de;
       </div>
     </section>
 
-    <section class="tn-section" id="show" aria-labelledby="show-h">
-      <h2 id="show-h">So klingt eine Deutung</h2>
-      <p class="tn-lead">Jede Woche lese ich eingesandte Träume live. Wessen Traum dran ist, bekommt vorher eine E-Mail und kann live zuschauen oder die Aufzeichnung später ansehen.</p>
+    <section class="tn-section tn-split tn-show" id="show" aria-labelledby="show-h">
+      <div class="tn-split-head">
+        <h2 id="show-h">So klingt eine Deutung</h2>
+        <p class="tn-lead">Jede Woche lese ich eingesandte Träume live. Wessen Traum dran ist, bekommt vorher eine E-Mail und kann live zuschauen oder die Aufzeichnung später ansehen.</p>
+      </div>
       <ShowEmbed lang="de" />
     </section>
 
     <section class="tn-section" aria-labelledby="stimmen">
       <h2 id="stimmen">Was Träumende sagen</h2>
       <div class="tn-quotes">
-        {quotes.map(([name, body]) => (
-          <figure>
+        {quotes.map(([name, body], i) => (
+          <figure class={i === 0 ? 'tn-quote-lead' : undefined}>
             <blockquote>{body}</blockquote>
             <figcaption>{name}</figcaption>
           </figure>
@@ -83,15 +88,15 @@ const showTagline = showTaglines.de;
 
     <section class="tn-section" aria-labelledby="about">
       <div class="tn-about">
-        <img src="/assets/mark-portrait-sm.webp" width="160" height="160" alt="Mark Anthony Irwin" />
+        <img src="/assets/mark-portrait-md.webp" width="480" height="558" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
         <div>
-          <h2 id="about" style="text-align:left;font-size:30px;margin-bottom:10px">Wer deinen Traum liest</h2>
+          <h2 id="about">Wer deinen Traum liest</h2>
           <p>Hi, mein Name ist Mark Irwin. Ich komme ursprünglich aus Irland und lebe heute in Deutschland. Ich bin zertifizierter Traumdeuter nach der Aisling-Methode, einer irischen Tradition, die seit den 1990er-Jahren gewachsen ist und heute weltweit von mehreren hundert zertifizierten Praktikern angewendet wird. Seit 2011 arbeite ich persönlich mit Träumen, auf Deutsch und auf Englisch.</p>
         </div>
       </div>
     </section>
 
-    <section class="tn-section" aria-labelledby="bericht">
+    <section class="tn-section tn-band" aria-labelledby="bericht">
       <div class="tn-report">
         <h2 id="bericht">Lieber sofort und schriftlich?</h2>
         <p>Wenn du nicht auf die Sendung warten möchtest: Ich schreibe dir eine vollständige Deutung deines Traums, persönlich und vertraulich, für {reportPrice}.</p>
@@ -108,5 +113,6 @@ const showTagline = showTaglines.de;
       <p class="tn-lead">Ein Formular, zwei Minuten. Anonym, wenn du magst.</p>
       <a class="tn-btn" href="#traum">Traum einsenden</a>
     </section>
+    <PhoneBar lang="de" />
   </main>
 </Base>

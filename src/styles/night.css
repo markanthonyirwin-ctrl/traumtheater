@@ -178,3 +178,107 @@
 .tn-wink { font-size: 17px; }
 .tn-seal-hero { max-width: 460px; margin-top: 16px; }
 .tn-quotes-note { text-align: center; font-size: var(--size-small, 15px); color: var(--tn-muted); margin: 16px 0 0; }
+
+/* Layout refresh (2026-12-17), from the taste skill's layout rules, kept to
+   what fits a one-page, phone-first site: one shared left edge, headings
+   top-left, a different composition per section instead of a stack of
+   centred box grids, one contrasting band, and quiet hover and load motion.
+   Goal: more dreams sent through the form. */
+
+/* Rhythm: air instead of a hairline between every section. */
+.tn-section { border-top: 0; padding: 72px 0; }
+@media (min-width: 920px) { .tn-section { padding: 112px 0; } }
+.tn-section h2 { text-align: left; }
+.tn-lead { text-align: left; margin-left: 0; }
+
+/* Split sections: heading block on the left, content on the right. */
+.tn-split { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 920px) {
+  .tn-split { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .tn-split-head { position: sticky; top: 32px; }
+}
+.tn-split-head .tn-lead { margin-bottom: 0; }
+.tn-lead-gold { text-align: left; margin: 0; }
+
+/* App vs dictionary vs a real person: one list, the person singled out. */
+.tn-why .tn-compare { grid-template-columns: 1fr !important; gap: 0; }
+.tn-why .tn-compare > div { border: 0; border-left: 2px solid var(--tn-line); border-radius: 0; padding: 4px 0 28px 24px; }
+.tn-why .tn-compare > div:not(.tn-us) p { color: var(--tn-muted); }
+.tn-why .tn-compare h3 { font-size: 15px; }
+.tn-why .tn-compare .tn-us {
+  border-left-color: var(--tn-gold); background: rgba(212, 168, 75, 0.08);
+  border-radius: 0 12px 12px 0; padding: 22px 24px; font-size: 20px;
+}
+.tn-why .tn-compare .tn-us h3 { font-size: 15px; }
+
+/* The show: text beside the video. */
+.tn-show .tn-video { max-width: none; margin: 0; }
+.tn-show .tn-video-links { justify-content: flex-start; }
+
+/* Reviews: one large quote, two smaller beside each other, no boxes. */
+.tn-quotes { grid-template-columns: 1fr !important; gap: 36px; }
+@media (min-width: 760px) { .tn-quotes { grid-template-columns: 1fr 1fr !important; gap: 40px 56px; } }
+.tn-quotes figure { border: 0; border-top: 1px solid var(--tn-gold); border-radius: 0; padding: 20px 0 0; }
+.tn-quotes .tn-quote-lead { grid-column: 1 / -1; border-top: 0; padding: 0; }
+.tn-quotes .tn-quote-lead blockquote { font-size: clamp(24px, 3vw, 34px); line-height: 1.3; max-width: 30ch; }
+.tn-quotes-note { text-align: left; }
+.tn-seal { justify-content: flex-start; }
+.tn-seal-hero { justify-content: center; }
+
+/* About: the portrait big, beside the bio. */
+.tn-about { max-width: none; margin: 0; gap: 32px; align-items: start; }
+@media (min-width: 640px) { .tn-about { grid-template-columns: minmax(200px, 5fr) 7fr; gap: 64px; } }
+.tn-about img { width: 100%; max-width: 420px; height: auto; aspect-ratio: 480 / 558; border-radius: 12px; border: 0; filter: sepia(0.25); }
+.tn-about h2 { margin-bottom: 18px; }
+.tn-about p { font-size: 20px; }
+
+/* The written report: the one contrasting band. */
+.tn-band .tn-report {
+  max-width: none; text-align: left; display: grid; gap: 12px 64px; grid-template-columns: 1fr;
+  background: #17120a; border: 1px solid rgba(212, 168, 75, 0.35); border-radius: 16px; padding: 32px 24px;
+}
+@media (min-width: 920px) {
+  .tn-band .tn-report { grid-template-columns: 5fr 7fr; padding: 56px; }
+  .tn-band .tn-report h2 { grid-row: 1 / span 3; }
+}
+.tn-band .tn-report p { margin: 0; }
+.tn-band .tn-btns { justify-content: flex-start; }
+
+/* The close: the question set large. */
+.tn-final { text-align: left; padding-bottom: 128px; }
+.tn-final h2 { font-size: clamp(44px, 8vw, 104px); line-height: 1; max-width: 12ch; margin-bottom: 24px; }
+.tn-final .tn-lead { font-size: 20px; }
+
+/* Motion: buttons answer the pointer, cards lift, the hero enters once. */
+.tn-btn:active { transform: translateY(0) scale(0.97); }
+.tn-why .tn-compare .tn-us, .tn-about img { transition: transform 0.25s ease; }
+.tn-why .tn-compare .tn-us:hover { transform: translateY(-2px); }
+.tn-footer a, .tn-video-links a { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 0.2s ease; }
+.tn-footer a:hover { color: var(--tn-gold-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .tn-hero > * { animation: tn-enter 0.7s ease-out both; }
+  .tn-hero > *:nth-child(2) { animation-delay: 0.12s; }
+  @keyframes tn-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* Phones first: the form starts higher, sections sit closer, and a slim
+   bottom bar keeps "send your dream" in reach once the form is scrolled past. */
+@media (max-width: 919px) {
+  .tn-hero { padding-bottom: 24px; gap: 20px; }
+  .tn-seal-hero { display: none; }
+  .tn-proof { margin-top: 4px; font-size: 15px; }
+  .tn-sub-eyebrow { margin: 14px 0 10px; letter-spacing: 0.12em; }
+  .tn-section { padding: 56px 0; }
+  .tn-about img { max-width: 280px; }
+  .tn-final { padding-bottom: 96px; }
+}
+.tn-phonebar {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 10px 10px 18px; border-radius: 999px; text-decoration: none;
+  background: rgba(17, 17, 17, 0.94); border: 1px solid rgba(212, 168, 75, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); color: var(--tn-muted) !important; font-size: 15px;
+}
+.tn-phonebar strong { background: var(--tn-gold); color: #1a0e04; border-radius: 999px; padding: 10px 18px; font-size: 16px; }
+.tn-phonebar[hidden] { display: none; }
+@media (min-width: 920px) { .tn-phonebar { display: none !important; } }
