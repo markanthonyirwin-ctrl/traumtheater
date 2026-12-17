@@ -176,3 +176,5 @@
 .tn-form-hint { font-size: 16px; }
 .tn-check { font-size: 17px !important; }
 .tn-wink { font-size: 17px; }
+.tn-seal-hero { max-width: 460px; margin-top: 16px; }
+.tn-quotes-note { text-align: center; font-size: var(--size-small, 15px); color: var(--tn-muted); margin: 16px 0 0; }

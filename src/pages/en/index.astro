@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import DreamForm from '../../components/DreamForm.astro';
 import ShowEmbed from '../../components/ShowEmbed.astro';
 import { pairs } from '../../i18n/ui';
-import { testimonials } from '../../data/testimonials';
+import { testimonialsEn } from '../../data/testimonials';
 import { homeJsonLd } from '../../data/jsonld';
 import { showNames, showTaglines, molliePaymentLink, reportPrice } from '../../data/show';
 import '../../styles/night.css';
@@ -14,8 +14,8 @@ const title = 'Free live dream interpretation | Traumtheater';
 const description =
   'Send in your dream and have it interpreted live by a real person, not an app. Free on the weekly show, in English and German.';
 
-// Testimonials are German renderings; see src/data/testimonials.ts.
-const quotes = testimonials.filter(([name]) => ['Lisa M.', 'Sonja', 'Nicky E.'].includes(name));
+// English renderings of the clients' reviews; see src/data/testimonials.ts.
+const quotes = testimonialsEn;
 const showName = showNames.en;
 const showTagline = showTaglines.en;
 ---
@@ -31,6 +31,9 @@ const showTagline = showTaglines.en;
           alt="The Traumtheater emblem: figures dancing in a stone circle under a full moon, with a triple-spiral stone in front" />
         <a class="tn-proof" href="https://www.provenexpert.com/mark-anthony-irwin/" target="_blank" rel="noopener noreferrer">
           <strong>★★★★★</strong> 12 five-star reviews on ProvenExpert ↗
+        </a>
+        <a class="tn-seal tn-seal-hero" href="https://www.provenexpert.com/mark-anthony-irwin/" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/ProvenExpert-Bewertungssiegel.png" alt="ProvenExpert customer reviews: very good, 100% recommendations, 12 reviews" width="140" height="117" />
         </a>
       </div>
       <DreamForm lang="en" />
@@ -66,11 +69,12 @@ const showTagline = showTaglines.en;
       <div class="tn-quotes">
         {quotes.map(([name, body]) => (
           <figure>
-            <blockquote lang="de">{body}</blockquote>
+            <blockquote>{body}</blockquote>
             <figcaption>{name}</figcaption>
           </figure>
         ))}
       </div>
+      <p class="tn-quotes-note">Reviews translated from German.</p>
       <a class="tn-seal" href="https://www.provenexpert.com/mark-anthony-irwin/" target="_blank" rel="noopener noreferrer">
         <img src="/assets/ProvenExpert-Bewertungssiegel.png" alt="ProvenExpert customer reviews: very good, 100% recommendations, 12 reviews" width="140" height="117" />
       </a>

@@ -2,8 +2,8 @@
  * Client testimonials, in the language each client wrote in.
  *
  * These are shared by the German and English homepages rather than copied into
- * both, because they are evidence rather than copy: they are never edited,
- * never translated, and never tidied up. Monika's quote carries two em dashes
+ * both, because they are evidence rather than copy: they are never edited
+ * or tidied up (the English page has its own translated set, below). Monika's quote carries two em dashes
  * and a run of exclamation marks that would breach the house style anywhere
  * else on the site. They stay, because she wrote them.
  *
@@ -19,4 +19,17 @@ export const testimonials: [string, string][] = [
   ['Nicky E.', '„Marks Deutungen für mich und meinen 10-jährigen Sohn waren einfühlsam, präzise und stimmten vollkommen mit realen Lebenserfahrungen überein. Ich bin dankbar für sein Wissen, seine ausführlichen Antworten und die Sorgfalt, mit der er mit Menschen über ihre Träume spricht.“'],
   ['Lisa M.', '„Mark hat mir bereits mehrere meiner Träume interpretiert. Meist fand ich sie beim Aufwachen selbst nur verwirrend, zum Teil beängstigend. Durch Marks Übersetzungen wurden dann aber die Botschaften klar. Sie waren wunderschön. Deutlich. Liebevoll.“'],
   ['Sonja', '„Die Traumdeutung von Mark hat mich unerwartet sehr berührt. Ich hatte nicht erwartet, dass in den für uns oft so unsinnigen Träumen doch soviel Weisheit und Wahrheit steckt und sie mir soviel geben können. Vielen Dank, lieber Mark, für deine wertvolle Arbeit.“'],
+];
+
+/**
+ * English versions for the English homepage. Mark asked for English reviews on
+ * the English page (2026-12-17). Lisa M. and Sonja wrote in German; Nicky E.
+ * wrote in English, but her original is not on file, so this is a rendering of
+ * the German. The page says the quotes are translated. Swap in Nicky's original
+ * if it turns up.
+ */
+export const testimonialsEn: [string, string][] = [
+  ['Nicky E.', '“Mark’s interpretations for me and my 10-year-old son were sensitive, precise and matched our real-life experiences completely. I am grateful for his knowledge, his detailed answers and the care with which he talks to people about their dreams.”'],
+  ['Lisa M.', '“Mark has interpreted several of my dreams. When I woke up I usually found them confusing, sometimes frightening. Through Mark’s translations the messages became clear. They were beautiful. Clear. Loving.”'],
+  ['Sonja', '“Mark’s dream interpretation moved me deeply, which I had not expected. I had not thought that dreams, which so often seem meaningless to us, could hold so much wisdom and truth, or give me so much. Thank you, dear Mark, for your valuable work.”'],
 ];
