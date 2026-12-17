@@ -25,7 +25,9 @@ const showTagline = showTaglines.de;
 
 <Base title={title} description={description} path="/" jsonLd={homeJsonLd('de')} alternates={pairs.home} variant="night">
   <main class="tn-wrap">
+    <div class="tn-fx-night" aria-hidden="true"><div class="tn-fx-ground" data-fx="grain-gradient" data-fx-seed="5" data-fx-params='{"speed":0.35,"softness":0.7,"warp":0.7,"grain":0.35,"tint":0.75,"contrast":0.3,"calm":0.2}'></div></div>
     <section class="tn-hero">
+      <div class="tn-fx tn-fx--hero" aria-hidden="true"><div class="tn-fx-ground" data-fx="god-rays" data-fx-seed="11" data-fx-params='{"originX":0.22,"originY":-0.3,"tilt":8,"spread":70,"intensity":0.8,"speed":0.05,"dust":0.45,"tint":0.85,"calm":0.7,"calmX":0.75,"calmY":0.45}'></div></div>
       <div>
         <div class="tn-eyebrow tn-hero-tag">{showTagline}</div>
         <h1>Endlich verstehen, was dein <em>Traum</em> dir sagt.</h1>
@@ -56,13 +58,17 @@ const showTagline = showTaglines.de;
           <h3>Das Traumlexikon</h3>
           <p>Gibt dir einen Haufen Symbole: Wasser bedeutet dies, eine Schlange das. Am Ende bist du verwirrter als vorher und fragst dich, welche Bedeutung deine ist. Dein Traum ist ein Drehbuch, keine Wortliste.</p>
         </div>
-        <div class="tn-us">
-          <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
-          <h3>{showName}</h3>
-          <p>Keine Symbolliste. Dein Traum, im Zusammenhang gelesen, als die Geschichte, die nur du träumen konntest. Anonym, wenn du magst. Kein Mikrofon, keine Kamera, kein Lampenfieber.</p>
-        </div>
       </div>
     </section>
+
+    <section class="tn-section tn-statement" aria-labelledby="antwort" data-moment="word-highlight">
+      <div class="tn-statement-head">
+        <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
+        <h2 id="antwort">{showName}</h2>
+      </div>
+      <p class="mo-wh__text">Keine Symbolliste. <strong>Dein Traum</strong>, im Zusammenhang gelesen, als die Geschichte, die nur du träumen konntest. Anonym, wenn du magst. Kein Mikrofon, keine Kamera, kein Lampenfieber.</p>
+    </section>
+
 
     <section class="tn-section tn-split tn-show" id="show" aria-labelledby="show-h">
       <div class="tn-split-head">
@@ -101,7 +107,9 @@ const showTagline = showTaglines.de;
       <div class="tn-report">
         <div class="tn-band-head">
           <h2 id="bericht">Lieber sofort und schriftlich?</h2>
-          <img class="tn-cert" src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Zertifikat der Aisling School für Mark Irwin als Aisling Dream Interpreter, April 2026" />
+          <figure class="tn-cert-frame" data-moment="picture-develops" data-moment-opts='{"look":"film"}'>
+            <img src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Zertifikat der Aisling School für Mark Irwin als Aisling Dream Interpreter, April 2026" />
+          </figure>
         </div>
         <p>Wenn du nicht auf die Sendung warten möchtest: Ich schreibe dir eine vollständige Deutung deines Traums, persönlich und vertraulich, für {reportPrice}.</p>
         <div class="tn-btns">
@@ -112,6 +120,7 @@ const showTagline = showTaglines.de;
     </section>
 
     <section class="tn-section tn-final">
+      <div class="tn-fx tn-fx--final" aria-hidden="true"><div class="tn-fx-ground" data-fx="aurora-curtains" data-fx-seed="7" data-fx-params='{"intensity":1.1,"stars":0.5,"calm":0.75,"calmX":0.3,"calmY":0.7,"speed":0.04}'></div></div>
       <img class="tn-final-emblem" src="/assets/emblem-mark.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
       <h2>Was hast du heute Nacht geträumt?</h2>
       <p class="tn-lead">Ein Formular, zwei Minuten. Anonym, wenn du magst.</p>
@@ -119,4 +128,6 @@ const showTagline = showTaglines.de;
     </section>
     <PhoneBar lang="de" />
   </main>
+  <script is:inline type="module" src="/assets/moments/moments.js"></script>
+  <script is:inline type="module">import fx from "/assets/effects/fx.js"; fx.mountAll(document);</script>
 </Base>
