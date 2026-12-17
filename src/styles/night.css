@@ -348,3 +348,29 @@
 .tn-about img:hover { transform: scale(1.03); }
 .tn-cert:hover { transform: rotate(0deg) scale(1.02); }
 @media (min-width: 920px) { .tn-statement .mo-wh__text { max-width: 30ch; } }
+
+/* Bolder pass (2026-12-17, taste skill kit). Two shader grounds from the
+   kit: golden light rays behind the hero, an aurora behind the closing
+   question. Both pause off screen, show one still frame under reduced
+   motion and a CSS picture without WebGL. */
+.tn-root { isolation: isolate; overflow-x: clip; }
+.tn-root main { position: relative; }
+.tn-hero, .tn-final { position: relative; isolation: isolate; }
+.tn-hero > :not(.tn-fx), .tn-final > :not(.tn-fx) { position: relative; z-index: 1; }
+.tn-fx {
+  position: absolute; z-index: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+  --fx-bg: #000; --fx-surface: #0b0b0b; --fx-ink: #f5ecda; --fx-muted: #8a7f6c; --fx-accent: #d4a84b; --fx-accent-ink: #1a0e04;
+}
+.tn-fx--hero { top: -120px; bottom: -40px; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.tn-fx--final { inset-block: 0; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); }
+.tn-top { position: relative; z-index: 2; }
+.tn-form { background: rgba(17, 17, 17, 0.88); backdrop-filter: blur(6px); }
+
+/* The certificate develops like a print as it scrolls in (picture-develops). */
+.tn-cert-frame { margin: 20px 0 0; width: 100%; max-width: 420px; aspect-ratio: 800 / 622; border-radius: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); transform: rotate(-1.5deg); transition: transform 0.4s cubic-bezier(.22,1,.36,1); }
+.tn-cert-frame:hover { transform: rotate(0deg) scale(1.02); }
+.tn-fx-ground { position: absolute !important; inset: 0; }
+/* The emblem painting has a black square ground: fade its edges into the night. */
+.tn-hero-logo { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+/* No transform on the ground: the hero's entrance animation owns transform. */
+.tn-fx { transform: none !important; left: calc(50% - 50vw); animation: none !important; }

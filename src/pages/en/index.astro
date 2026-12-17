@@ -24,6 +24,7 @@ const showTagline = showTaglines.en;
 <Base title={title} description={description} path="/en/" lang="en" jsonLd={homeJsonLd('en')} alternates={pairs.home} variant="night">
   <main class="tn-wrap">
     <section class="tn-hero">
+      <div class="tn-fx tn-fx--hero" aria-hidden="true"><div class="tn-fx-ground" data-fx="god-rays" data-fx-seed="11" data-fx-params='{"originX":0.22,"originY":-0.3,"tilt":8,"spread":70,"intensity":0.8,"speed":0.05,"dust":0.45,"tint":0.85,"calm":0.7,"calmX":0.75,"calmY":0.45}'></div></div>
       <div>
         <div class="tn-eyebrow tn-hero-tag">{showTagline}</div>
         <h1>Finally understand what your <em>dream</em> is telling you.</h1>
@@ -104,7 +105,9 @@ const showTagline = showTaglines.en;
       <div class="tn-report">
         <div class="tn-band-head">
           <h2 id="report">Rather have it now, in writing?</h2>
-          <img class="tn-cert" src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Aisling School certificate naming Mark Irwin an Aisling Dream Interpreter, April 2026" />
+          <figure class="tn-cert-frame" data-moment="picture-develops" data-moment-opts='{"look":"film"}'>
+            <img src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Aisling School certificate naming Mark Irwin an Aisling Dream Interpreter, April 2026" />
+          </figure>
         </div>
         <p>If you'd rather not wait for the show, I'll write you a complete interpretation of your dream, personal and confidential, for {reportPrice}.</p>
         <div class="tn-btns">
@@ -116,6 +119,7 @@ const showTagline = showTaglines.en;
     </section>
 
     <section class="tn-section tn-final">
+      <div class="tn-fx tn-fx--final" aria-hidden="true"><div class="tn-fx-ground" data-fx="aurora-curtains" data-fx-seed="7" data-fx-params='{"intensity":1.1,"stars":0.5,"calm":0.75,"calmX":0.3,"calmY":0.7,"speed":0.04}'></div></div>
       <img class="tn-final-emblem" src="/assets/emblem-mark.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
       <h2>What did you dream last night?</h2>
       <p class="tn-lead">One short form, two minutes. Anonymous if you like.</p>
@@ -124,4 +128,5 @@ const showTagline = showTaglines.en;
     <PhoneBar lang="en" />
   </main>
   <script is:inline type="module" src="/assets/moments/moments.js"></script>
+  <script is:inline type="module">import fx from "/assets/effects/fx.js"; fx.mountAll(document);</script>
 </Base>
