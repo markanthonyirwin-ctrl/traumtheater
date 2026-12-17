@@ -74,6 +74,80 @@
   status = 301
   force = true
 
+# December 2026 footer clean-up: the spiritual page, the example page and the
+# blog were retired. 301 so their search history passes to the homepages.
+[[redirects]]
+  from = "/spirituelle-traumdeutung/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/spirituelle-traumdeutung"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/beispiel-deutung/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/beispiel-deutung"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/spiritual-dream-interpretation/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/spiritual-dream-interpretation"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/example-interpretation/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/example-interpretation"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/blog/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/blog"
+  to = "/en/"
+  status = 301
+  force = true
+
 # The dream form (components/DreamForm.astro, form name "traum") is handled by
 # Netlify Forms. Form detection must be switched on in the Netlify UI
 # (Forms → Enable form detection), and a deploy made after that, or every

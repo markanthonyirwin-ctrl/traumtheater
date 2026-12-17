@@ -1237,7 +1237,7 @@
    Cinzel and Jost removed. Previously the BODY font was IM Fell English at
    16px and .tt-sec-sub was IM Fell italic — the two tester complaints.
 ════════════════════════════════════════════════ */
-.tt-root {
+.tt-root, .tn-root {
   --font-display: 'IM Fell English', Georgia, serif;
   --font-accent:  'IM Fell English', Georgia, serif;
   --font-body:    'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;

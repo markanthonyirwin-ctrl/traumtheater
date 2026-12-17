@@ -6,6 +6,7 @@ import Base from './Base.astro';
 import DreamPicture from '../components/DreamPicture.astro';
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations, pairs, type Lang } from '../i18n/ui';
+import '../styles/night.css';
 import '../styles/dreams.css';
 
 export interface Props {
@@ -24,7 +25,7 @@ const onlySamples = posts.every((p) => p.data.sample);
 ---
 
 <Base title={title} description={description} path={pairs.dreams[lang]} lang={lang}
-  alternates={pairs.dreams} noindex={onlySamples}>
+  alternates={pairs.dreams} noindex={onlySamples} variant="night">
   <div class="dr-page dr-index">
     <header class="dr-head">
       <h1>{heading}</h1>

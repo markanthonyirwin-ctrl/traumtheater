@@ -11,6 +11,7 @@ import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations, dateLocale, site, type Lang, type Alternates } from '../i18n/ui';
+import '../styles/night.css';
 import '../styles/dreams.css';
 
 export interface Props {
@@ -65,7 +66,8 @@ const jsonLd = [
   lang={lang}
   alternates={alternates}
   image={socialUrl}
-  noindex={d.sample}>
+  noindex={d.sample}
+  variant="night">
   <article class="dr-page dr-post">
     <header class="dr-head">
       <p class="dr-date"><time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time></p>

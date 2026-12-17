@@ -1,5 +1,8 @@
 ---
+// The four legal pages (German only, the binding text) in the night look of
+// the homepage: black stage, the site's two fonts, no menu, one way back home.
 import Base from './Base.astro';
+import '../styles/night.css';
 
 export interface Props {
   title: string;
@@ -13,10 +16,13 @@ export interface Props {
 const { title, description, path, heading, html } = Astro.props;
 ---
 
-<Base title={title} description={description} path={path}>
-  <article class="tt-legal-page">
-    <h1 class="tt-sec-heading">{heading}</h1>
-    {html ? <div class="tt-legal-doc-page" set:html={html} /> : <div class="tt-legal-doc-page"><slot /></div>}
-    <p class="tt-legal-back"><a href="/">← Zurück zur Startseite</a></p>
-  </article>
+<Base title={title} description={description} path={path} variant="night">
+  <main class="tn-wrap">
+    <article class="tn-legal">
+      <p class="tn-legal-back"><a href="/">← Zurück zur Startseite</a></p>
+      <h1>{heading}</h1>
+      {html ? <div class="tn-legal-doc" set:html={html} /> : <div class="tn-legal-doc"><slot /></div>}
+      <p class="tn-legal-back tn-legal-back--end"><a href="/">← Zurück zur Startseite</a></p>
+    </article>
+  </main>
 </Base>
