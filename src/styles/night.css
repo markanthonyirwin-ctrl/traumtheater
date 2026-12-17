@@ -162,3 +162,5 @@
 .tn-top-emblem { grid-row: 1 / span 2; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--tn-gold); box-shadow: 0 0 24px rgba(212, 168, 75, 0.25); }
 @media (max-width: 480px) { .tn-top-emblem { width: 44px; height: 44px; } .tn-top-brand { column-gap: 10px; font-size: 32px !important; } .tn-top-brand small { font-size: 10px; } }
 .tn-hero-logo { opacity: 1; border-radius: 0; }
+.tn-top-brand .tn-wm { white-space: nowrap; }
+@media (max-width: 480px) { .tn-top-brand { font-size: 28px !important; } }
