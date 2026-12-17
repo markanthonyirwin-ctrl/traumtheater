@@ -116,7 +116,8 @@ const s = {
   // through fetch and then opening this page's own action keeps German
   // visitors on /danke/ and English ones on /en/thanks/. Without JavaScript
   // the plain POST still works; it just lands on Netlify's chosen page.
-  document.querySelectorAll<HTMLFormElement>('form[data-netlify]').forEach((form) => {
+  // Netlify strips data-netlify from the served HTML, so select by name.
+  document.querySelectorAll<HTMLFormElement>('form[name="traum"]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
