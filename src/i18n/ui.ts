@@ -127,6 +127,7 @@ export const ui: Record<Lang, Strings> = {
     switchTo: 'English',
     switchToAria: 'Switch to English',
     footerService: [
+      { href: '/traeume-von-verstorbenen/', label: 'Träume von Verstorbenen' },
       { href: '/traumdeutungen/', label: 'Gedeutete Träume' },
     ],
     footerLegal: [

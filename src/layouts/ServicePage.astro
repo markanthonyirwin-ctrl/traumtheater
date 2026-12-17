@@ -1,6 +1,7 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from './Base.astro';
-import CtaButtons from '../components/CtaButtons.astro';
+import '../styles/night.css';
 import { useTranslations, site, type Lang, type Alternates } from '../i18n/ui';
 
 export interface Props {
@@ -17,6 +18,10 @@ export interface Props {
   faq?: { q: string; a: string }[];
   lang?: Lang;
   alternates?: Alternates;
+  /** Picture under the heading, a path in public/ (3:2 landscape). Until the
+   *  file exists, an empty placeholder box is shown in its place. */
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -29,9 +34,13 @@ const {
   faq = [],
   lang = 'de',
   alternates,
+  image,
+  imageAlt = '',
 } = Astro.props;
+const hasImage = !!image && existsSync(`public${image}`);
 
 const t = useTranslations(lang);
+const homeHref = lang === 'de' ? '/' : '/en/';
 
 const stripTags = (s: string) => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -93,51 +102,56 @@ if (faq.length) {
   path={path}
   jsonLd={jsonLd}
   lang={lang}
-  alternates={alternates}>
-  <article class="tt-service">
-    <header class="tt-service-header">
-      <p class="tt-sec-label">{t.offerLabel}</p>
-      <h1 class="tt-sec-heading">{h1}</h1>
-      <p class="tt-service-lead">{lead}</p>
-    </header>
+  alternates={alternates}
+  variant="night">
+  <main class="tn-wrap">
+    <article class="tn-article">
+      <p class="tn-legal-back"><a href={homeHref}>{t.backHome}</a></p>
+      <header>
+        <p class="tn-eyebrow">{t.offerLabel}</p>
+        <h1>{h1}</h1>
+        <p class="tn-article-lead">{lead}</p>
+      </header>
 
-    <div class="tt-service-body">
-      <slot />
+      {image && (hasImage
+        ? <img class="tn-article-img" src={image} alt={imageAlt} width="1536" height="1024" decoding="async" />
+        : <div class="tn-article-img tn-article-img--empty" role="img" aria-label={imageAlt}></div>)}
+
+      <div class="tn-prose">
+        <slot />
+      </div>
 
       {faq.length > 0 && (
-        <section class="tt-faq">
+        <section class="tn-prose tn-faq">
           <h2>{t.faqHeading}</h2>
           {faq.map((item) => (
-            <div class="tt-faq-item">
+            <div class="tn-faq-item">
               <h3>{item.q}</h3>
               <p set:html={item.a} />
             </div>
           ))}
         </section>
       )}
-    </div>
 
-    <aside class="tt-service-cta">
-      <h2>{t.ctaHeading}</h2>
-      <p>{t.ctaBody}</p>
-      <CtaButtons center={true} lang={lang} />
-      <p class="tt-cta-subline">{t.ctaSubline}</p>
-    </aside>
+      <aside class="tn-article-cta">
+        <h2>{t.ctaHeading}</h2>
+        <p>{t.ctaBody}</p>
+        <a class="tn-btn" href={`${homeHref}#traum`}>{t.navCta}</a>
+        <p class="tn-fine">{t.ctaSubline}</p>
+      </aside>
 
-    {others.length > 0 && (
-    <nav class="tt-service-related" aria-label={t.relatedAria}>
-      <p class="tt-sec-label">{t.relatedLabel}</p>
-      <ul>
-        {others.map((s) => (
-          <li>
-            <a href={s.href}>{s.label}</a>
-            <span>{s.blurb}</span>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    )}
+      {others.length > 0 && (
+        <nav class="tn-prose" aria-label={t.relatedAria}>
+          <h2>{t.relatedLabel}</h2>
+          <ul>
+            {others.map((s) => (
+              <li><a href={s.href}>{s.label}</a> · {s.blurb}</li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
-    <p class="tt-legal-back"><a href={lang === 'de' ? '/' : '/en'}>{t.backHome}</a></p>
-  </article>
+      <p class="tn-legal-back tn-legal-back--end"><a href={homeHref}>{t.backHome}</a></p>
+    </article>
+  </main>
 </Base>
