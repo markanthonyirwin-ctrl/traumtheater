@@ -321,3 +321,8 @@
 .tn-cert { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 20px; border-radius: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); transform: rotate(-1.5deg); }
 @media (min-width: 920px) { .tn-band .tn-report .tn-band-head { grid-row: 1 / span 3; } }
 .tn-final-emblem { display: block; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--tn-gold); box-shadow: 0 0 32px rgba(212, 168, 75, 0.3); margin-bottom: 28px; }
+
+/* Bio portrait at 240px wide on every screen (Mark, 2026-12-17). The file
+   stays 480px so it is sharp on high-density screens. */
+.tn-about img { width: 240px !important; max-width: 240px !important; }
+@media (min-width: 640px) { .tn-about { grid-template-columns: 240px 1fr !important; } }
