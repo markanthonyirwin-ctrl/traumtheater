@@ -23,3 +23,7 @@ build/
 # Env
 .env
 .env.local
+
+# taste skill working files (gate state, screenshots)
+.taste-skill/
+shots/

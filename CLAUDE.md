@@ -203,3 +203,18 @@ Push to `main` → Netlify builds with `npm run build` and publishes `dist/`. No
 ## When in doubt
 
 Run `npm run build`, then check that `dist/index.html` contains real German text inside `<body>`. If the body is near-empty, something has gone back to client-side rendering and the whole point of this rebuild has been lost.
+
+## Design skill: taste-skill (installed December 2026)
+
+`.claude/skills/design-taste-frontend/` is tasteskill 2.5.1 by leonxlnx
+(github.com/leonxlnx/taste-skill, MIT, commit 952435f), vendored so every
+Claude Code session on this repo can load it. Use it as a layout and polish
+lens, not as a rulebook that overrides this file. Where it conflicts, this file
+wins:
+
+- The dark night look stays (the skill reserves dark pages for tech sites).
+- Mark's own paintings and portrait are the pictures. No stock stand-in photos.
+- Real contact details stay (the skill puts contacts on `.example` for demos).
+- The Netlify form, SEO URLs and British "Theatre" in English are fixed.
+- Phone speed comes first: no heavy effects, no full-screen-height sections
+  that pad a short page out.
