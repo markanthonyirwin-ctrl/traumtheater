@@ -166,3 +166,13 @@
 @media (max-width: 480px) { .tn-top-brand { font-size: 28px !important; } }
 /* Stars on their own line above the review count (Mark, Dec 2026). */
 .tn-proof { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+/* Batch 2 (2026-12-17) */
+.tn-hero-tag { text-align: center; }
+.tn-proof { align-items: center; text-align: center; max-width: 460px; }
+.tn-lead-gold { font-family: var(--tn-serif); font-size: clamp(30px, 4vw, 40px); line-height: 1.15; color: var(--tn-gold); max-width: none; }
+.tn-form label { font-size: 18px; }
+.tn-form input:not([type="checkbox"]), .tn-form textarea { font-size: 18px; }
+.tn-form-hint { font-size: 16px; }
+.tn-check { font-size: 17px !important; }
+.tn-wink { font-size: 17px; }

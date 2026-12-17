@@ -15,10 +15,13 @@ const s = {
     name: 'Vorname',
     email: 'E-Mail',
     emailHint: 'Damit ich dir sagen kann, wann dein Traum in der Sendung ist.',
-    dream: 'Dein Traum',
-    dreamPh: 'Erzähl ihn so, wie du ihn erinnerst. Auch Bruchstücke sind gut.',
-    context: 'Wer oder was in deinem Traum ist dir gerade wichtig? (optional)',
-    contextPh: 'Zum Beispiel: meine Schwester',
+    title: 'Titel deines Traums',
+    titlePh: 'Zum Beispiel: Der Gepard in der Küche',
+    dream: 'Dein Traum, so ausführlich wie möglich',
+    dreamPh: 'Alles, woran du dich erinnerst: Orte, Menschen, Tiere, Farben, Gefühle und wie der Traum endete. Je mehr Details, desto genauer die Deutung.',
+    context: 'Der Zusammenhang: Was ist gerade los in deinem Leben?',
+    contextHint: 'Das ist genauso wichtig wie der Traum selbst. Wer oder was im Traum berührt dich, und was beschäftigt dich zurzeit?',
+    contextPh: 'Zum Beispiel: ein neuer Job, ein Umzug, eine Entscheidung, die ansteht, ein Mensch, der mir nahesteht.',
     anon: 'Bitte ganz anonym, ohne Vornamen',
     consent:
       'Ich bin einverstanden, dass Mark meinen Traum in seiner Sendung vorliest und deutet (mit Vornamen oder anonym) und meine Angaben dafür verarbeitet. Details in der',
@@ -31,10 +34,13 @@ const s = {
     name: 'First name',
     email: 'Email',
     emailHint: 'So I can tell you when your dream is on the show.',
-    dream: 'Your dream',
-    dreamPh: 'Tell it the way you remember it. Fragments are fine.',
-    context: 'Who or what in your dream matters most to you right now? (optional)',
-    contextPh: 'For example: my sister',
+    title: 'Title of your dream',
+    titlePh: 'For example: The cheetah in the kitchen',
+    dream: 'Your dream, in as much detail as you can remember',
+    dreamPh: 'Everything you remember: places, people, animals, colours, feelings and how the dream ended. The more detail, the better the interpretation.',
+    context: 'The context: what is going on in your life right now?',
+    contextHint: 'This matters as much as the dream itself. Who or what in the dream moves you, and what is on your mind at the moment?',
+    contextPh: 'For example: a new job, a move, a decision I am facing, someone close to me.',
     anon: 'Please keep me fully anonymous, no first name',
     consent:
       'I agree that Mark may read out and interpret my dream on his show (by first name or anonymously) and process my details for that purpose. Details in the',
@@ -73,14 +79,20 @@ const s = {
   <p class="tn-form-hint">{s.emailHint}</p>
 
   <label>
+    <span>{s.title}</span>
+    <input name="titel" required placeholder={s.titlePh} />
+  </label>
+
+  <label>
     <span>{s.dream}</span>
-    <textarea name="traum" rows="5" required placeholder={s.dreamPh}></textarea>
+    <textarea name="traum" rows="7" required placeholder={s.dreamPh}></textarea>
   </label>
 
   <label>
     <span>{s.context}</span>
-    <input name="kontext" placeholder={s.contextPh} />
+    <textarea name="kontext" rows="5" placeholder={s.contextPh}></textarea>
   </label>
+  <p class="tn-form-hint">{s.contextHint}</p>
 
   <label class="tn-check">
     <input type="checkbox" name="anonym" value="ja" />
