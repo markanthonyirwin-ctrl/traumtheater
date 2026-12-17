@@ -374,3 +374,12 @@
 .tn-hero-logo { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
 /* No transform on the ground: the hero's entrance animation owns transform. */
 .tn-fx { transform: none !important; left: calc(50% - 50vw); animation: none !important; }
+
+/* The middle of the page: one quiet, full-screen ground fixed behind every
+   section (grain-gradient: soft gold light drifting under film grain).
+   One canvas the size of the screen, whatever the page length. */
+.tn-root { background: #000; }
+.tn-fx-night {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
+  --fx-bg: #000; --fx-surface: #0b0b0b; --fx-ink: #f5ecda; --fx-muted: #6b5a3a; --fx-accent: #b8862e; --fx-accent-ink: #1a0e04;
+}
