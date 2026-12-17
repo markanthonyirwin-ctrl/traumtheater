@@ -33,3 +33,26 @@ export const testimonialsEn: [string, string][] = [
   ['Lisa M.', '“Mark has interpreted several of my dreams. When I woke up I usually found them confusing, sometimes frightening. Through Mark’s translations the messages became clear. They were beautiful. Clear. Loving.”'],
   ['Sonja', '“Mark’s dream interpretation moved me deeply, which I had not expected. I had not thought that dreams, which so often seem meaningless to us, could hold so much wisdom and truth, or give me so much. Thank you, dear Mark, for your valuable work.”'],
 ];
+
+/**
+ * Short lines for the moving review strip under the hero (2026-12-17). Each is
+ * cut word for word from the full review above, never reworded. The English
+ * ones are cut from the English renderings; Monika and Ciara have none yet, so
+ * theirs are translated here (the English page says the reviews are translated).
+ */
+export const reviewSnippets: Record<'de' | 'en', [string, string][]> = {
+  de: [
+    ['Lisa M.', '„Sie waren wunderschön. Deutlich. Liebevoll.“'],
+    ['Monika Dziatkiewicz', '„Es ist eine unglaubliche Deutung.“'],
+    ['Sonja', '„Die Traumdeutung von Mark hat mich unerwartet sehr berührt.“'],
+    ['Nicky E.', '„Einfühlsam, präzise und stimmten vollkommen mit realen Lebenserfahrungen überein.“'],
+    ['Ciara Clarke', '„Seine einfühlsamen und gekonnten Interpretationen gaben mir die Klarheit.“'],
+  ],
+  en: [
+    ['Lisa M.', '“They were beautiful. Clear. Loving.”'],
+    ['Monika Dziatkiewicz', '“It is an incredible interpretation.”'],
+    ['Sonja', '“Mark’s dream interpretation moved me deeply.”'],
+    ['Nicky E.', '“Sensitive, precise and matched our real-life experiences completely.”'],
+    ['Ciara Clarke', '“His sensitive and skilful interpretations gave me clarity.”'],
+  ],
+};
