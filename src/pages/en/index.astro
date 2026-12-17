@@ -55,6 +55,7 @@ const showTagline = showTaglines.en;
           <p>Hands you a pile of symbols: water means this, a snake means that. You end up more confused than before, wondering which meaning is yours. Your dream is one script, not a word list.</p>
         </div>
         <div class="tn-us">
+          <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
           <h3>{showName}</h3>
           <p>Not a list of symbols. Your dream, read in context, as the story only you could have dreamt. Anonymous if you like. No microphone, no camera, no stage fright.</p>
         </div>
@@ -97,7 +98,10 @@ const showTagline = showTaglines.en;
 
     <section class="tn-section tn-band" aria-labelledby="report">
       <div class="tn-report">
-        <h2 id="report">Rather have it now, in writing?</h2>
+        <div class="tn-band-head">
+          <h2 id="report">Rather have it now, in writing?</h2>
+          <img class="tn-cert" src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Aisling School certificate naming Mark Irwin an Aisling Dream Interpreter, April 2026" />
+        </div>
         <p>If you'd rather not wait for the show, I'll write you a complete interpretation of your dream, personal and confidential, for {reportPrice}.</p>
         <div class="tn-btns">
           {molliePaymentLink && <a class="tn-btn tn-btn--ghost" href={molliePaymentLink} rel="noopener">Order a written interpretation, {reportPrice}</a>}
@@ -108,6 +112,7 @@ const showTagline = showTaglines.en;
     </section>
 
     <section class="tn-section tn-final">
+      <img class="tn-final-emblem" src="/assets/emblem-mark.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
       <h2>What did you dream last night?</h2>
       <p class="tn-lead">One short form, two minutes. Anonymous if you like.</p>
       <a class="tn-btn" href="#traum">Send your dream</a>

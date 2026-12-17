@@ -57,6 +57,7 @@ const showTagline = showTaglines.de;
           <p>Gibt dir einen Haufen Symbole: Wasser bedeutet dies, eine Schlange das. Am Ende bist du verwirrter als vorher und fragst dich, welche Bedeutung deine ist. Dein Traum ist ein Drehbuch, keine Wortliste.</p>
         </div>
         <div class="tn-us">
+          <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
           <h3>{showName}</h3>
           <p>Keine Symbolliste. Dein Traum, im Zusammenhang gelesen, als die Geschichte, die nur du träumen konntest. Anonym, wenn du magst. Kein Mikrofon, keine Kamera, kein Lampenfieber.</p>
         </div>
@@ -98,7 +99,10 @@ const showTagline = showTaglines.de;
 
     <section class="tn-section tn-band" aria-labelledby="bericht">
       <div class="tn-report">
-        <h2 id="bericht">Lieber sofort und schriftlich?</h2>
+        <div class="tn-band-head">
+          <h2 id="bericht">Lieber sofort und schriftlich?</h2>
+          <img class="tn-cert" src="/assets/certificate-aisling-800.webp" width="800" height="622" loading="lazy" decoding="async" alt="Zertifikat der Aisling School für Mark Irwin als Aisling Dream Interpreter, April 2026" />
+        </div>
         <p>Wenn du nicht auf die Sendung warten möchtest: Ich schreibe dir eine vollständige Deutung deines Traums, persönlich und vertraulich, für {reportPrice}.</p>
         <div class="tn-btns">
           {molliePaymentLink && <a class="tn-btn tn-btn--ghost" href={molliePaymentLink} rel="noopener">Schriftliche Deutung bestellen, {reportPrice}</a>}
@@ -109,6 +113,7 @@ const showTagline = showTaglines.de;
     </section>
 
     <section class="tn-section tn-final">
+      <img class="tn-final-emblem" src="/assets/emblem-mark.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
       <h2>Was hast du heute Nacht geträumt?</h2>
       <p class="tn-lead">Ein Formular, zwei Minuten. Anonym, wenn du magst.</p>
       <a class="tn-btn" href="#traum">Traum einsenden</a>
