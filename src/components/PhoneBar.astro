@@ -15,7 +15,7 @@ const note = lang === 'en' ? 'Free on the show' : 'Kostenlos in der Sendung';
 
 <script>
   const bar = document.querySelector<HTMLElement>('.tn-phonebar');
-  const targets = [document.getElementById('traum'), document.querySelector('.tn-final .tn-btn')].filter(Boolean) as Element[];
+  const targets = [document.getElementById('traum'), document.querySelector('.tn-final'), document.querySelector('.tn-footer')].filter(Boolean) as Element[];
   if (bar && targets.length && 'IntersectionObserver' in window) {
     const seen = new Set<Element>();
     let pastForm = false;

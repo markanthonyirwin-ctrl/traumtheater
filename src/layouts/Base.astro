@@ -129,12 +129,14 @@ const switchHref = withSlash(alternates ? alternates[otherLang] : homePath[other
   <body>
     {night ? (
     <div class="tn-root">
+      <a class="tn-skip" href="#inhalt">{lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}</a>
       <header class="tn-top">
         <a href={t.navBrandHref} class="tn-top-brand"><img class="tn-top-emblem" src="/assets/emblem-mark.webp" width="64" height="64" alt="" /><span class="tn-wm">{lang === 'en' ? <>Dream <span>Theatre</span></> : <>Traum<span>theater</span></>}</span><small>{lang === 'de' ? 'Persönliche Traumdeutung' : 'Personal Dream Interpretation'}</small></a>
         <a href={switchHref} class="tn-top-lang" hreflang={otherLang} lang={otherLang} aria-label={t.switchToAria}>
           {t.switchTo}
         </a>
       </header>
+      <div id="inhalt" tabindex="-1"></div>
       <slot />
       <footer class="tn-footer">
         <nav>{t.footerService.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
