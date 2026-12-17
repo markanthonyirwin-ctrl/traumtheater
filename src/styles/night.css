@@ -494,3 +494,25 @@
   .tn-root .tn-top-brand small { font-size: 11px !important; letter-spacing: 0.08em; }
   .tn-root .tn-top-lang { font-size: 13px !important; }
 }
+
+/* The same scale on the article, legal and dream pages (2026-12-17).
+   .tn-root .tn-wrap / .dr-page in front so these outrank dreams.css. */
+.tn-root .tn-article h1,
+.tn-root .dr-page .dr-head h1 { font-size: var(--tt-h1); line-height: 1.08; }
+.tn-root .tn-prose h2,
+.tn-root .tn-article-cta h2,
+.tn-root .dr-page .tt-post-body h2 { font-size: var(--tt-h2); }
+.tn-root .tn-prose h3,
+.tn-root .tn-faq-item h3,
+.tn-root .dr-page .dr-card h2,
+.tn-root .dr-page .dr-cta-h,
+.tn-root .dr-page .tt-post-body h3 { font-size: var(--tt-h3); }
+.tn-root .tn-article-lead,
+.tn-root .dr-page .dr-lead { font-size: var(--tt-lead); }
+.tn-root .tn-prose p,
+.tn-root .tn-prose li { font-size: var(--tt-body); }
+.tn-root .dr-page .dr-label,
+.tn-root .dr-page .dr-sample,
+.tn-root .dr-page .dr-date,
+.tn-root .dr-page .dr-living-btn { font-size: var(--tt-small); }
+.tn-root .dr-page .tt-btn-email { font-size: var(--tt-small); padding: 14px 22px; }
