@@ -1,0 +1,60 @@
+---
+// The latest episode. Loads nothing from YouTube until the visitor clicks, so
+// the page still makes zero third-party requests on load (see Datenschutz).
+import type { Lang } from '../i18n/ui';
+import { latestEpisodeId, youtubeChannelUrl, facebookPageUrl, showNames } from '../data/show';
+
+export interface Props { lang?: Lang }
+const { lang = 'de' } = Astro.props;
+const showName = showNames[lang];
+
+const s = {
+  de: {
+    play: 'Video laden und abspielen',
+    note: 'Beim Abspielen werden Daten an YouTube (Google) übertragen.',
+    soon: 'Die erste Sendung läuft diese Woche.',
+    soonBody: 'Schick deinen Traum jetzt ein. Vielleicht ist er schon in der ersten Folge dabei.',
+    yt: 'Auf YouTube ansehen',
+    fb: 'Auf Facebook',
+  },
+  en: {
+    play: 'Load and play the video',
+    note: 'Playing the video sends data to YouTube (Google).',
+    soon: 'The first show goes out this week.',
+    soonBody: 'Send your dream now. It could be in the very first episode.',
+    yt: 'Watch on YouTube',
+    fb: 'On Facebook',
+  },
+}[lang];
+---
+
+{latestEpisodeId ? (
+  <div class="tn-video" data-yt={latestEpisodeId}>
+    <button type="button" class="tn-video-play" aria-label={s.play}>
+      <span class="tn-video-icon" aria-hidden="true">▶</span>
+      <span>{showName}</span>
+      <small>{s.note}</small>
+    </button>
+  </div>
+) : (
+  <div class="tn-video tn-video--soon">
+    <p class="tn-video-soon">{s.soon}</p>
+    <p>{s.soonBody}</p>
+  </div>
+)}
+
+{(youtubeChannelUrl || facebookPageUrl) && (
+  <p class="tn-video-links">
+    {youtubeChannelUrl && <a href={youtubeChannelUrl} target="_blank" rel="noopener noreferrer">{s.yt} ↗</a>}
+    {facebookPageUrl && <a href={facebookPageUrl} target="_blank" rel="noopener noreferrer">{s.fb} ↗</a>}
+  </p>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const id = box.dataset.yt;
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  });
+</script>

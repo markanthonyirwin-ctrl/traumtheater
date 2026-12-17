@@ -2,6 +2,18 @@
 
 This file is read automatically by Claude Code when you open the project. It tells Claude how the site is structured and what to respect when editing.
 
+## December 2026: one-page rebuild (overrides older notes below)
+
+Mark approved these changes on 2026-12-15. Where the sections further down say otherwise, this wins.
+
+- **The homepage (`/` and `/en/`) is a one-pager in the "night" look** (`src/styles/night.css`, `variant="night"` in Base). One action: send a dream for the free weekly show ("Traumtheater" / "Dream Theatre", tagline "Live-Show jede Woche." / "Live show every week." (Mark dropped "Keine Generalprobe" / "No dress rehearsal" on 2026-12-17), live on YouTube) through `components/DreamForm.astro` (Netlify Forms, form name `traum`). Thank-you pages: `/danke/`, `/en/thanks/`.
+- **No WhatsApp or e-mail buttons.** `CtaButtons` now links to the form. Contact details stay in the Impressum.
+- **No "€29 statt €69".** The written report is €29 via a Mollie payment link, secondary to the free show.
+- **Aisling is one credibility line only** on the homepage. No method explanations, timelines or process steps there.
+- **YouTube is the only third-party request, and only after a click** (`components/ShowEmbed.astro`, youtube-nocookie). Show name, episode ID, channel links and the Mollie link live in `src/data/show.ts`.
+- The service pages `/persoenliche-traumdeutung/`, `/schriftliche-traumdeutung/` and their English twins were removed and 301 to the homepages (`netlify.toml`).
+- The editorial look, the articles, blog, example and legal pages are unchanged.
+
 ## Project shape
 
 - **Astro static site.** Rebuilt from client-side React in August 2026.
@@ -95,6 +107,48 @@ The URL is the filename: `meine-datei.md` → `/blog/meine-datei`. Set `draft: t
 
 Either way there is no manual build step — but the file does have to reach GitHub. Astro is a static generator, so the site is rebuilt on every push; "no rebuild" is not possible, only "no *manual* rebuild".
 
+## Adding an interpreted dream
+
+Each interpreted dream is its own illustrated page: `/traumdeutungen/<slug>/`
+(German) and `/en/dream-interpretations/<slug>/` (English). Added December 2026
+from the designer's "Oneiric Realism" handoff, section 05: title, large 3:2
+painting, the dream as told, subject matter, I AM / I NEED, interpretation.
+The paintings belong here, one per dream. They are not homepage backgrounds.
+
+1. Put the painting (3:2 landscape, any size, ideally 1536×1024) in
+   `src/assets/dreams/`. The build makes the AVIF/WebP sizes and the social
+   preview itself.
+2. Add `src/content/dreams/<slug>.md` (German) and/or
+   `src/content/dreams-en/<slug>.md` (English):
+
+```yaml
+---
+title: 'Die Orchidee im hölzernen Gefäß'
+summary: 'One or two sentences: listing, meta description, WhatsApp preview.'
+pubDate: 2026-12-16
+image: ../../assets/dreams/orchid.jpg
+imageAlt: 'Gemälde: what the painting shows, for screen readers.'
+dream: |
+  The dream as the dreamer told it. Blank line = new paragraph.
+subject: 'What the dream is really about.'
+iAm: 'I am …'
+iNeed: 'I need …'
+altSlug: 'orchid-in-the-wooden-vessel'   # optional, set on both or neither
+sample: false                            # true = placeholder, noindex, not in sitemap
+clip:                                    # optional living painting, files in public/
+  webm: /assets/dreams/x.webm
+  mp4: /assets/dreams/x.mp4
+  poster: /assets/dreams/x-poster.webp
+  alt: 'What happens in the clip.'
+---
+The interpretation, in ordinary Markdown.
+```
+
+The two posts marked `sample: true` carry placeholder text. While every dream
+is a sample, the listing pages are noindex and out of the sitemap too. Styling
+lives in `src/styles/dreams.css` with the designer's palette (midnight, ivory,
+faded gold, charcoal, moss, burgundy); fonts stay the site's two families.
+
 ## House style
 
 - **Language:** German-first. Warm, grounded, not mystical-woo. Mark studied the Aisling method in Ireland — it's a named tradition, not vague spirituality.
@@ -149,3 +203,18 @@ Push to `main` → Netlify builds with `npm run build` and publishes `dist/`. No
 ## When in doubt
 
 Run `npm run build`, then check that `dist/index.html` contains real German text inside `<body>`. If the body is near-empty, something has gone back to client-side rendering and the whole point of this rebuild has been lost.
+
+## Design skill: taste-skill (installed December 2026)
+
+`.claude/skills/design-taste-frontend/` is tasteskill 2.5.1 by leonxlnx
+(github.com/leonxlnx/taste-skill, MIT, commit 952435f), vendored so every
+Claude Code session on this repo can load it. Use it as a layout and polish
+lens, not as a rulebook that overrides this file. Where it conflicts, this file
+wins:
+
+- The dark night look stays (the skill reserves dark pages for tech sites).
+- Mark's own paintings and portrait are the pictures. No stock stand-in photos.
+- Real contact details stay (the skill puts contacts on `.example` for demos).
+- The Netlify form, SEO URLs and British "Theatre" in English are fixed.
+- Phone speed comes first: no heavy effects, no full-screen-height sections
+  that pad a short page out.

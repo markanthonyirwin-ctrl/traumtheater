@@ -1,0 +1,51 @@
+---
+// The listing of interpreted dreams, shared by /traumdeutungen and
+// /en/dream-interpretations. A grid of 3:2 paintings with title and summary.
+// No motion in the grid, as the design brief asks.
+import Base from './Base.astro';
+import DreamPicture from '../components/DreamPicture.astro';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, pairs, type Lang } from '../i18n/ui';
+import '../styles/dreams.css';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  posts: (CollectionEntry<'dreams'> | CollectionEntry<'dreamsEn'>)[];
+}
+
+const { lang, title, description, heading, intro, posts } = Astro.props;
+const t = useTranslations(lang);
+// While only sample posts exist, the listing has nothing worth indexing.
+const onlySamples = posts.every((p) => p.data.sample);
+---
+
+<Base title={title} description={description} path={pairs.dreams[lang]} lang={lang}
+  alternates={pairs.dreams} noindex={onlySamples}>
+  <div class="dr-page dr-index">
+    <header class="dr-head">
+      <h1>{heading}</h1>
+      <p class="dr-lead">{intro}</p>
+    </header>
+
+    {posts.length === 0 ? (
+      <p class="dr-empty">{t.dreamsEmpty}</p>
+    ) : (
+      <ul class="dr-grid">
+        {posts.map((post) => (
+          <li class="dr-card">
+            <a href={`${t.dreamBase}/${post.id}/`}>
+              <DreamPicture src={post.data.image} alt="" widths={[480, 768]}
+                sizes="(min-width: 1100px) 340px, (min-width: 700px) 45vw, calc(100vw - 2rem)" />
+              <h2>{post.data.title}</h2>
+            </a>
+            <p>{post.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>

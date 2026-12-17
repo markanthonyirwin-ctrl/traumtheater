@@ -1,0 +1,49 @@
+---
+// A dream painting as a responsive <picture>: AVIF + WebP at several widths,
+// made at build time from the original in src/assets/dreams/. The box is
+// always 3:2 (the designer's spec for cards and detail), so a painting with a
+// slightly different shape is cropped from the centre rather than squashed.
+// Only the large image at the top of a dream page should pass `priority`.
+import { getImage } from 'astro:assets';
+
+export interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  class?: string;
+}
+
+const { src, alt, sizes, widths = [480, 768, 1200, 1536], priority = false, class: cls } = Astro.props;
+
+const fit = [...new Set(widths.map((w) => Math.min(w, src.width)))];
+const set = async (format: 'avif' | 'webp') =>
+  (
+    await Promise.all(
+      fit.map(async (w) => {
+        const r = await getImage({ src, width: w, format, quality: format === 'avif' ? 50 : 72 });
+        return `${r.src} ${w}w`;
+      }),
+    )
+  ).join(', ');
+
+const avif = await set('avif');
+const webp = await set('webp');
+const fallbackW = fit[Math.min(1, fit.length - 1)];
+const fallback = await getImage({ src, width: fallbackW, format: 'webp', quality: 72 });
+---
+
+<picture class:list={['dr-picture', cls]}>
+  <source type="image/avif" srcset={avif} sizes={sizes} />
+  <source type="image/webp" srcset={webp} sizes={sizes} />
+  <img
+    src={fallback.src}
+    width={1200}
+    height={800}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding={priority ? 'sync' : 'async'}
+  />
+</picture>

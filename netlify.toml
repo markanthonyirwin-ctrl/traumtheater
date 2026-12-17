@@ -23,3 +23,58 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# December 2026 one-page rebuild: these service pages were folded into the
+# homepage. 301 so their search history passes to the homepage.
+[[redirects]]
+  from = "/persoenliche-traumdeutung/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/schriftliche-traumdeutung/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/personal-dream-interpretation/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/written-dream-interpretation/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/persoenliche-traumdeutung"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/schriftliche-traumdeutung"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/personal-dream-interpretation"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/written-dream-interpretation"
+  to = "/en/"
+  status = 301
+  force = true
+
+# The dream form (components/DreamForm.astro, form name "traum") is handled by
+# Netlify Forms. Form detection must be switched on in the Netlify UI
+# (Forms → Enable form detection), and a deploy made after that, or every
+# submission is answered with a 404 "page not found".

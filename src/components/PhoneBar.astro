@@ -1,0 +1,36 @@
+---
+// Phones only: once the dream form has scrolled out of view, a slim bar at the
+// bottom of the screen keeps the one action within thumb reach. Hidden while
+// the form or the closing button is on screen, so it never doubles up.
+import type { Lang } from '../i18n/ui';
+const { lang = 'de' } = Astro.props as { lang?: Lang };
+const label = lang === 'en' ? 'Send your dream' : 'Traum einsenden';
+const note = lang === 'en' ? 'Free on the show' : 'Kostenlos in der Sendung';
+---
+
+<a class="tn-phonebar" href="#traum" hidden>
+  <span>{note}</span>
+  <strong>{label}</strong>
+</a>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.tn-phonebar');
+  const targets = [document.getElementById('traum'), document.querySelector('.tn-final'), document.querySelector('.tn-footer')].filter(Boolean) as Element[];
+  if (bar && targets.length && 'IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    let pastForm = false;
+    const form = targets[0];
+    const update = () => { bar.hidden = !(pastForm && seen.size === 0); };
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+        if (e.target === form) pastForm = !e.isIntersecting && e.boundingClientRect.top < 0;
+      }
+      update();
+    }).observe(form);
+    targets.slice(1).forEach((t) => new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+      update();
+    }).observe(t));
+  }
+</script>
