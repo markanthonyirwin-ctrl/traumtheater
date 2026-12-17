@@ -54,13 +54,17 @@ const showTagline = showTaglines.en;
           <h3>The dream dictionary</h3>
           <p>Hands you a pile of symbols: water means this, a snake means that. You end up more confused than before, wondering which meaning is yours. Your dream is one script, not a word list.</p>
         </div>
-        <div class="tn-us">
-          <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
-          <h3>{showName}</h3>
-          <p>Not a list of symbols. Your dream, read in context, as the story only you could have dreamt. Anonymous if you like. No microphone, no camera, no stage fright.</p>
-        </div>
       </div>
     </section>
+
+    <section class="tn-section tn-statement" aria-labelledby="antwort" data-moment="word-highlight">
+      <div class="tn-statement-head">
+        <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
+        <h2 id="antwort">{showName}</h2>
+      </div>
+      <p class="mo-wh__text">Not a list of symbols. <strong>Your dream</strong>, read in context, as the story only you could have dreamt. Anonymous if you like. No microphone, no camera, no stage fright.</p>
+    </section>
+
 
     <section class="tn-section tn-split tn-show" id="show" aria-labelledby="show-h">
       <div class="tn-split-head">
@@ -119,4 +123,5 @@ const showTagline = showTaglines.en;
     </section>
     <PhoneBar lang="en" />
   </main>
+  <script is:inline type="module" src="/assets/moments/moments.js"></script>
 </Base>

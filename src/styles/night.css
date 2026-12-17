@@ -326,3 +326,25 @@
    stays 480px so it is sharp on high-density screens. */
 .tn-about img { width: 240px !important; max-width: 240px !important; }
 @media (min-width: 640px) { .tn-about { grid-template-columns: 240px 1fr !important; } }
+
+/* Engaging pass (2026-12-17, taste skill): one scroll moment, the answer
+   to "apps and dictionaries" lights up word by word as it crosses the
+   screen ("word-highlight", from the skill's kit in /assets/moments).
+   Without script or under reduced motion it simply stands in full ink. */
+.tn-statement {
+  --ink: #f5ecda; --bg: #000; --accent: #e8c06a;
+  --font-display: 'IM Fell English', Georgia, serif; --display-weight: 400; --display-tracking: 0;
+  --t-h2: clamp(32px, 5.2vw, 64px);
+}
+.tn-statement-head { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.tn-statement-head h2 { font-family: var(--tn-sans) !important; font-size: 15px !important; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tn-gold); margin: 0 !important; }
+.tn-statement .tn-us-face { width: 64px; height: 64px; }
+.tn-statement .mo-wh__text { margin: 0; color: var(--ink); max-width: 22ch; }
+.tn-statement .mo-wh__text strong { color: var(--accent); font-weight: inherit; }
+@media (max-width: 919px) { .tn-statement { --t-h2: 34px; } }
+
+/* Pictures answer the pointer: a gentle zoom inside their frame. */
+.tn-about img, .tn-cert { transition: transform 0.4s cubic-bezier(.22,1,.36,1); }
+.tn-about img:hover { transform: scale(1.03); }
+.tn-cert:hover { transform: rotate(0deg) scale(1.02); }
+@media (min-width: 920px) { .tn-statement .mo-wh__text { max-width: 30ch; } }

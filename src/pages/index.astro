@@ -56,13 +56,17 @@ const showTagline = showTaglines.de;
           <h3>Das Traumlexikon</h3>
           <p>Gibt dir einen Haufen Symbole: Wasser bedeutet dies, eine Schlange das. Am Ende bist du verwirrter als vorher und fragst dich, welche Bedeutung deine ist. Dein Traum ist ein Drehbuch, keine Wortliste.</p>
         </div>
-        <div class="tn-us">
-          <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
-          <h3>{showName}</h3>
-          <p>Keine Symbolliste. Dein Traum, im Zusammenhang gelesen, als die Geschichte, die nur du träumen konntest. Anonym, wenn du magst. Kein Mikrofon, keine Kamera, kein Lampenfieber.</p>
-        </div>
       </div>
     </section>
+
+    <section class="tn-section tn-statement" aria-labelledby="antwort" data-moment="word-highlight">
+      <div class="tn-statement-head">
+        <img class="tn-us-face" src="/assets/mark-portrait-sm.webp" width="344" height="400" loading="lazy" decoding="async" alt="Mark Anthony Irwin" />
+        <h2 id="antwort">{showName}</h2>
+      </div>
+      <p class="mo-wh__text">Keine Symbolliste. <strong>Dein Traum</strong>, im Zusammenhang gelesen, als die Geschichte, die nur du träumen konntest. Anonym, wenn du magst. Kein Mikrofon, keine Kamera, kein Lampenfieber.</p>
+    </section>
+
 
     <section class="tn-section tn-split tn-show" id="show" aria-labelledby="show-h">
       <div class="tn-split-head">
@@ -120,4 +124,5 @@ const showTagline = showTaglines.de;
     </section>
     <PhoneBar lang="de" />
   </main>
+  <script is:inline type="module" src="/assets/moments/moments.js"></script>
 </Base>
