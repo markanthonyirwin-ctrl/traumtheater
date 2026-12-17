@@ -6,7 +6,7 @@ This file is read automatically by Claude Code when you open the project. It tel
 
 Mark approved these changes on 2026-12-15. Where the sections further down say otherwise, this wins.
 
-- **The homepage (`/` and `/en/`) is a one-pager in the "night" look** (`src/styles/night.css`, `variant="night"` in Base). One action: send a dream for the free weekly show ("Traumtheater" / "Dream Theatre", tagline "Jede Woche live auf YouTube. Keine Generalprobe.", live on YouTube) through `components/DreamForm.astro` (Netlify Forms, form name `traum`). Thank-you pages: `/danke/`, `/en/thanks/`.
+- **The homepage (`/` and `/en/`) is a one-pager in the "night" look** (`src/styles/night.css`, `variant="night"` in Base). One action: send a dream for the free weekly show ("Traumtheater" / "Dream Theatre", tagline "Live-Show jede Woche." / "Live show every week." (Mark dropped "Keine Generalprobe" / "No dress rehearsal" on 2026-12-17), live on YouTube) through `components/DreamForm.astro` (Netlify Forms, form name `traum`). Thank-you pages: `/danke/`, `/en/thanks/`.
 - **No WhatsApp or e-mail buttons.** `CtaButtons` now links to the form. Contact details stay in the Impressum.
 - **No "€29 statt €69".** The written report is €29 via a Mollie payment link, secondary to the free show.
 - **Aisling is one credibility line only** on the homepage. No method explanations, timelines or process steps there.

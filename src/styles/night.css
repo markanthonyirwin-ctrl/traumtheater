@@ -164,3 +164,5 @@
 .tn-hero-logo { opacity: 1; border-radius: 0; }
 .tn-top-brand .tn-wm { white-space: nowrap; }
 @media (max-width: 480px) { .tn-top-brand { font-size: 28px !important; } }
+/* Stars on their own line above the review count (Mark, Dec 2026). */
+.tn-proof { flex-direction: column; align-items: flex-start; gap: 2px; }
