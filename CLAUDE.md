@@ -12,7 +12,7 @@ Mark approved these changes on 2026-12-15. Where the sections further down say o
 - **Aisling is one credibility line only** on the homepage. No method explanations, timelines or process steps there.
 - **YouTube is the only third-party request, and only after a click** (`components/ShowEmbed.astro`, youtube-nocookie). Show name, episode ID, channel links and the Mollie link live in `src/data/show.ts`.
 - The service pages `/persoenliche-traumdeutung/`, `/schriftliche-traumdeutung/` and their English twins were removed and 301 to the homepages (`netlify.toml`).
-- The editorial look, the articles, blog, example and legal pages are unchanged.
+- Footer clean-up (Mark, 2026-12-17): the spiritual page, the example page and the blog (DE and EN) were removed and 301 to the homepages (`netlify.toml`); the blog markdown stays in `src/content/` but builds no pages. The legal pages and the dream pages now use the night look (no menu, back-to-home link). `/traeume-von-verstorbenen/` was rebuilt in the night look too (Mark, 2026-12-17) and is back in the footer; its picture is an empty box until `public/assets/traeume-von-verstorbenen.webp` exists.
 
 ## Project shape
 

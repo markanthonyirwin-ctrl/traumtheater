@@ -327,6 +327,46 @@
 .tn-about img { width: 240px !important; max-width: 240px !important; }
 @media (min-width: 640px) { .tn-about { grid-template-columns: 240px 1fr !important; } }
 
+/* Legal pages (Impressum, Datenschutz, AGB, Widerruf) in the night look
+   (2026-12-17). One reading column, same fonts and gold as the homepage. */
+.tn-legal { max-width: 760px; padding: 24px 0 96px; }
+.tn-legal h1 { font-size: clamp(36px, 5vw, 52px); margin: 8px 0 32px; }
+.tn-legal-back { margin: 0; font-size: 16px; }
+.tn-legal-back a { text-decoration: none; color: var(--tn-muted); padding: 8px 0; display: inline-block; }
+.tn-legal-back a:hover { color: var(--tn-gold-2); }
+.tn-legal-back--end { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--tn-line); }
+.tn-legal-doc { color: rgba(245, 236, 218, 0.86); overflow-wrap: anywhere; }
+.tn-legal-doc h2, .tn-legal-doc h3 { font-family: var(--tn-serif); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--tn-gold-2); margin: 48px 0 14px; }
+.tn-legal-doc h4, .tn-legal-doc h5 { font-family: var(--tn-sans); font-weight: 600; font-size: 19px; color: var(--tn-ink); margin: 32px 0 10px; }
+.tn-legal-doc p, .tn-legal-doc li { font-size: 18px; line-height: 1.65; margin: 0 0 14px; }
+.tn-legal-doc ul, .tn-legal-doc ol { padding-left: 1.3rem; margin: 0 0 16px; }
+.tn-legal-doc strong { color: var(--tn-ink); }
+.tn-legal-doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
+.tn-legal-doc th, .tn-legal-doc td { border: 1px solid var(--tn-line); padding: 8px 10px; text-align: left; vertical-align: top; }
+
+/* Article pages in the night look (Träume von Verstorbenen, 2026-12-17):
+   one reading column like the legal pages, headings in IM Fell. */
+.tn-article { max-width: 760px; padding: 24px 0 96px; }
+.tn-article h1 { font-size: clamp(36px, 5vw, 56px); margin: 0 0 20px; }
+.tn-article-lead { font-size: 21px; color: var(--tn-muted); margin: 0 0 40px; }
+.tn-prose p, .tn-prose li { font-size: 19px; line-height: 1.7; margin: 0 0 16px; color: rgba(245, 236, 218, 0.88); }
+.tn-prose h2 { font-size: clamp(28px, 3.4vw, 36px); color: var(--tn-gold-2); margin: 56px 0 16px; }
+.tn-prose h3 { font-family: var(--tn-serif); font-weight: 400; font-size: 25px; line-height: 1.25; margin: 36px 0 12px; }
+.tn-prose ul { padding-left: 1.2rem; }
+.tn-faq-item { border-top: 1px solid var(--tn-line); padding-top: 4px; }
+.tn-faq-item h3 { font-family: var(--tn-sans); font-weight: 600; font-size: 20px; }
+.tn-article-cta {
+  margin: 64px 0 0; padding: 32px 24px; border-radius: 16px;
+  background: #17120a; border: 1px solid rgba(212, 168, 75, 0.35);
+}
+.tn-article-cta h2 { font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 12px; }
+.tn-article-cta p { margin: 0 0 20px; }
+.tn-article-cta .tn-fine { margin: 16px 0 0; }
+@media (min-width: 920px) { .tn-article-cta { padding: 48px; } }
+/* Picture under the heading. Empty box until the painting is in
+   public/assets/traeume-von-verstorbenen.webp. */
+.tn-article-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; margin: 0 0 40px; }
+.tn-article-img--empty { background: #0b0b0b; border: 1px dashed rgba(212, 168, 75, 0.4); }
 /* Engaging pass (2026-12-17, taste skill): one scroll moment, the answer
    to "apps and dictionaries" lights up word by word as it crosses the
    screen ("word-highlight", from the skill's kit in /assets/moments).
