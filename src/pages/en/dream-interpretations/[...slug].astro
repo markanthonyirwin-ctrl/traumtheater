@@ -1,0 +1,13 @@
+---
+import DreamPost from '../../../layouts/DreamPost.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('dreamsEn', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'dreamsEn'> };
+---
+
+<DreamPost lang="en" post={post} />

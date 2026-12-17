@@ -1,0 +1,17 @@
+---
+import DreamIndex from '../../layouts/DreamIndex.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('dreams', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<DreamIndex
+  lang="de"
+  title="Gedeutete Träume: Traumdeutung nach der Aisling-Methode"
+  description="Echte Träume, gedeutet nach der Aisling-Methode und jeweils als Gemälde festgehalten: was der Traum erzählt, worum es geht und was du jetzt brauchst."
+  heading="Gedeutete Träume"
+  intro="Jeder Traum hier ist ein echter Traum, gedeutet nach der Aisling-Methode und als eigenes Bild gemalt. Du liest, was geträumt wurde, worum es im Kern geht und was der Traum dir für jetzt mitgibt."
+  posts={posts}
+/>

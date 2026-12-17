@@ -1,0 +1,17 @@
+---
+import DreamIndex from '../../../layouts/DreamIndex.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('dreamsEn', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<DreamIndex
+  lang="en"
+  title="Interpreted Dreams: Dream Interpretation with the Aisling Method"
+  description="Real dreams, interpreted with the Aisling Method and each one painted: what the dream shows, what it is really about and what you need now."
+  heading="Interpreted dreams"
+  intro="Every dream here is a real one, interpreted with the Aisling Method and painted as a picture of its own. You read what was dreamt, what it is really about and what the dream is asking of you now."
+  posts={posts}
+/>

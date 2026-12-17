@@ -32,6 +32,8 @@ export interface Props {
    * brand and the language switch. Everything else keeps the editorial look.
    */
   variant?: 'editorial' | 'night';
+  /** Absolute URL of the social preview image. Defaults to the logo. */
+  image?: string;
 }
 
 const {
@@ -45,6 +47,7 @@ const {
   lang = 'de',
   alternates,
   variant = 'editorial',
+  image,
 } = Astro.props;
 const night = variant === 'night';
 
@@ -65,7 +68,7 @@ const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const abs = (p: string) => new URL(withSlash(p), site).href;
 
 const canonical = abs(path);
-const ogImage = `${site}/assets/logo.png`;
+const ogImage = image ?? `${site}/assets/logo.png`;
 
 const otherLang: Lang = lang === 'de' ? 'en' : 'de';
 // With no counterpart, the switcher still works: it lands on the other

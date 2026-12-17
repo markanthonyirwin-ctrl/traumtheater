@@ -1,6 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// Dream posts marked `sample: true` carry placeholder text: they are noindex
+// and stay out of the sitemap. Read straight from the markdown, since content
+// collections are not available in the config.
+const samplePaths = [
+  ['src/content/dreams', '/traumdeutungen/'],
+  ['src/content/dreams-en', '/en/dream-interpretations/'],
+].flatMap(([dir, base]) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .filter((f) => /^sample:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8')))
+    .map((f) => `${base}${f.replace(/\.md$/, '')}/`),
+);
+// While every dream is a sample, the listing pages are noindex too.
+const allSamples = ['src/content/dreams', 'src/content/dreams-en'].every((dir) =>
+  readdirSync(dir).filter((f) => f.endsWith('.md')).every((f) =>
+    /^sample:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8'))),
+);
 
 // Static output. Every page must ship complete HTML in the raw response —
 // that is the entire reason this site moved off client-side React.
@@ -18,7 +37,12 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/danke/') && !page.includes('/en/thanks/'),
+      filter: (page) =>
+        !page.includes('/404') &&
+        !page.includes('/danke/') &&
+        !page.includes('/en/thanks/') &&
+        !samplePaths.some((p) => page.endsWith(p)) &&
+        !(allSamples && /\/(traumdeutungen|dream-interpretations)\/$/.test(page)),
     }),
   ],
 });
