@@ -124,6 +124,7 @@ if (faq.length) {
       <p class="tt-cta-subline">{t.ctaSubline}</p>
     </aside>
 
+    {others.length > 0 && (
     <nav class="tt-service-related" aria-label={t.relatedAria}>
       <p class="tt-sec-label">{t.relatedLabel}</p>
       <ul>
@@ -133,14 +134,9 @@ if (faq.length) {
             <span>{s.blurb}</span>
           </li>
         ))}
-        <li>
-          <a href={lang === 'de' ? '/beispiel-deutung/' : '/en/example-interpretation/'}>
-            {t.exampleLink}
-          </a>
-          <span>{t.exampleBlurb}</span>
-        </li>
       </ul>
     </nav>
+    )}
 
     <p class="tt-legal-back"><a href={lang === 'de' ? '/' : '/en'}>{t.backHome}</a></p>
   </article>

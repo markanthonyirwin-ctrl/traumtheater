@@ -326,3 +326,20 @@
    stays 480px so it is sharp on high-density screens. */
 .tn-about img { width: 240px !important; max-width: 240px !important; }
 @media (min-width: 640px) { .tn-about { grid-template-columns: 240px 1fr !important; } }
+
+/* Legal pages (Impressum, Datenschutz, AGB, Widerruf) in the night look
+   (2026-12-17). One reading column, same fonts and gold as the homepage. */
+.tn-legal { max-width: 760px; padding: 24px 0 96px; }
+.tn-legal h1 { font-size: clamp(36px, 5vw, 52px); margin: 8px 0 32px; }
+.tn-legal-back { margin: 0; font-size: 16px; }
+.tn-legal-back a { text-decoration: none; color: var(--tn-muted); padding: 8px 0; display: inline-block; }
+.tn-legal-back a:hover { color: var(--tn-gold-2); }
+.tn-legal-back--end { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--tn-line); }
+.tn-legal-doc { color: rgba(245, 236, 218, 0.86); overflow-wrap: anywhere; }
+.tn-legal-doc h2, .tn-legal-doc h3 { font-family: var(--tn-serif); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--tn-gold-2); margin: 48px 0 14px; }
+.tn-legal-doc h4, .tn-legal-doc h5 { font-family: var(--tn-sans); font-weight: 600; font-size: 19px; color: var(--tn-ink); margin: 32px 0 10px; }
+.tn-legal-doc p, .tn-legal-doc li { font-size: 18px; line-height: 1.65; margin: 0 0 14px; }
+.tn-legal-doc ul, .tn-legal-doc ol { padding-left: 1.3rem; margin: 0 0 16px; }
+.tn-legal-doc strong { color: var(--tn-ink); }
+.tn-legal-doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
+.tn-legal-doc th, .tn-legal-doc td { border: 1px solid var(--tn-line); padding: 8px 10px; text-align: left; vertical-align: top; }

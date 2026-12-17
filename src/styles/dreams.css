@@ -6,7 +6,7 @@
  * colour. Selectors carry .tt-root so they outrank global.css. Gold and moss are accents only (rules, borders), never body text:
  * gold on ivory fails contrast. Fonts stay the site's two families.
  */
-.tt-root .dr-page {
+:is(.tt-root, .tn-root) .dr-page {
   --dr-midnight: #243447;
   --dr-ivory: #e5ddcb;
   --dr-ivory-light: #efe9dc;
@@ -19,8 +19,8 @@
   color: var(--dr-charcoal);
   padding: 3.5rem 1rem 5rem;
 }
-.tt-root .dr-head { max-width: 720px; margin: 0 auto 2.2rem; }
-.tt-root .dr-head h1 {
+:is(.tt-root, .tn-root) .dr-head { max-width: 720px; margin: 0 auto 2.2rem; }
+:is(.tt-root, .tn-root) .dr-head h1 {
   font-family: var(--font-display);
   font-size: var(--size-heading);
   line-height: 1.15;
@@ -28,8 +28,8 @@
   margin: 0 0 0.8rem;
   text-align: left;
 }
-.tt-root .dr-lead { font-size: 1.2rem; line-height: 1.6; margin: 0; }
-.tt-root .dr-date {
+:is(.tt-root, .tn-root) .dr-lead { font-size: 1.2rem; line-height: 1.6; margin: 0; }
+:is(.tt-root, .tn-root) .dr-date {
   font-size: var(--size-fine);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -38,20 +38,20 @@
 }
 
 /* The painting: wider than the text column, framed by a thin gold rule. */
-.tt-root .dr-picture { display: block; }
-.tt-root .dr-picture img {
+:is(.tt-root, .tn-root) .dr-picture { display: block; }
+:is(.tt-root, .tn-root) .dr-picture img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.tt-root .dr-hero { max-width: 1100px; margin: 0 auto 3rem; }
-.tt-root .dr-hero .dr-picture img { outline: 1px solid var(--dr-gold); outline-offset: 6px; }
-.tt-root .dr-text { max-width: 720px; margin: 0 auto; font-size: var(--size-body); line-height: 1.75; }
-.tt-root .dr-text section { margin-bottom: 2.4rem; }
-.tt-root .dr-text p { margin: 0 0 1rem; }
-.tt-root .dr-label {
+:is(.tt-root, .tn-root) .dr-hero { max-width: 1100px; margin: 0 auto 3rem; }
+:is(.tt-root, .tn-root) .dr-hero .dr-picture img { outline: 1px solid var(--dr-gold); outline-offset: 6px; }
+:is(.tt-root, .tn-root) .dr-text { max-width: 720px; margin: 0 auto; font-size: var(--size-body); line-height: 1.75; }
+:is(.tt-root, .tn-root) .dr-text section { margin-bottom: 2.4rem; }
+:is(.tt-root, .tn-root) .dr-text p { margin: 0 0 1rem; }
+:is(.tt-root, .tn-root) .dr-label {
   font-family: var(--font-body);
   font-size: var(--size-small);
   font-weight: 600;
@@ -60,13 +60,13 @@
   color: var(--dr-burgundy);
   margin: 0 0 0.7rem;
 }
-.tt-root .dr-sample {
+:is(.tt-root, .tn-root) .dr-sample {
   border: 1px dashed var(--dr-burgundy);
   padding: 0.8rem 1rem;
   font-size: var(--size-small);
   margin-bottom: 2.4rem !important;
 }
-.tt-root .dr-dream blockquote {
+:is(.tt-root, .tn-root) .dr-dream blockquote {
   margin: 0;
   padding: 0.2rem 0 0.2rem 1.4rem;
   border-left: 2px solid var(--dr-gold);
@@ -74,26 +74,26 @@
 }
 
 /* I AM / I NEED: the present tension and the shift, side by side. */
-.tt-root .dr-iam {
+:is(.tt-root, .tn-root) .dr-iam {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
   margin-bottom: 2.4rem;
 }
-.tt-root .dr-iam section {
+:is(.tt-root, .tn-root) .dr-iam section {
   margin: 0;
   background: var(--dr-midnight);
   color: var(--dr-ivory-light);
   padding: 1.4rem 1.5rem;
 }
-.tt-root .dr-iam .dr-label { color: var(--dr-gold); }
-.tt-root .dr-iam p { margin: 0; }
-.tt-root .dr-interp .tt-post-body a { color: var(--dr-burgundy); }
+:is(.tt-root, .tn-root) .dr-iam .dr-label { color: var(--dr-gold); }
+:is(.tt-root, .tn-root) .dr-iam p { margin: 0; }
+:is(.tt-root, .tn-root) .dr-interp .tt-post-body a { color: var(--dr-burgundy); }
 
 /* Optional living painting: small, centred, poster until pressed. */
-.tt-root .dr-living { position: relative; max-width: 356px; margin: 0 auto 2.4rem; }
-.tt-root .dr-living video { display: block; width: 100%; height: auto; outline: 1px solid var(--dr-gold); outline-offset: 4px; }
-.tt-root .dr-living-btn {
+:is(.tt-root, .tn-root) .dr-living { position: relative; max-width: 356px; margin: 0 auto 2.4rem; }
+:is(.tt-root, .tn-root) .dr-living video { display: block; width: 100%; height: auto; outline: 1px solid var(--dr-gold); outline-offset: 4px; }
+:is(.tt-root, .tn-root) .dr-living-btn {
   margin-top: 0.9rem;
   font: inherit;
   font-size: var(--size-small);
@@ -104,16 +104,16 @@
   border: 1px solid var(--dr-midnight);
   cursor: pointer;
 }
-.tt-root .dr-living-btn:hover, .tt-root .dr-living-btn:focus-visible { background: var(--dr-midnight); color: var(--dr-ivory-light); }
-.tt-root .dr-living[data-playing='true'] .dr-living-btn { visibility: hidden; }
-.tt-root .dr-cta-h { font-family: var(--font-display); font-size: 1.6rem; color: var(--dr-midnight); }
-.tt-root .dr-back { margin-top: 2rem; }
-.tt-root .dr-back a { color: var(--dr-burgundy); }
+:is(.tt-root, .tn-root) .dr-living-btn:hover, :is(.tt-root, .tn-root) .dr-living-btn:focus-visible { background: var(--dr-midnight); color: var(--dr-ivory-light); }
+:is(.tt-root, .tn-root) .dr-living[data-playing='true'] .dr-living-btn { visibility: hidden; }
+:is(.tt-root, .tn-root) .dr-cta-h { font-family: var(--font-display); font-size: 1.6rem; color: var(--dr-midnight); }
+:is(.tt-root, .tn-root) .dr-back { margin-top: 2rem; }
+:is(.tt-root, .tn-root) .dr-back a { color: var(--dr-burgundy); }
 
 /* Listing grid: consistent 3:2 cards, restrained borders, no motion. */
-.tt-root .dr-index .dr-head { max-width: 1100px; }
-.tt-root .dr-index .dr-lead { max-width: 720px; }
-.tt-root .dr-grid {
+:is(.tt-root, .tn-root) .dr-index .dr-head { max-width: 1100px; }
+:is(.tt-root, .tn-root) .dr-index .dr-lead { max-width: 720px; }
+:is(.tt-root, .tn-root) .dr-grid {
   list-style: none;
   padding: 0;
   margin: 0 auto;
@@ -122,22 +122,22 @@
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2.2rem 1.8rem;
 }
-.tt-root .dr-card { border-top: 1px solid var(--dr-gold); padding-top: 1rem; }
-.tt-root .dr-card a { color: inherit; text-decoration: none; display: block; }
-.tt-root .dr-card h2 {
+:is(.tt-root, .tn-root) .dr-card { border-top: 1px solid var(--dr-gold); padding-top: 1rem; }
+:is(.tt-root, .tn-root) .dr-card a { color: inherit; text-decoration: none; display: block; }
+:is(.tt-root, .tn-root) .dr-card h2 {
   font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 1.2;
   color: var(--dr-midnight);
   margin: 1rem 0 0.5rem;
 }
-.tt-root .dr-card a:hover h2, .tt-root .dr-card a:focus-visible h2 { text-decoration: underline; text-decoration-color: var(--dr-gold); text-underline-offset: 0.2em; }
-.tt-root .dr-card p { margin: 0; line-height: 1.6; }
-.tt-root .dr-empty { max-width: 1100px; margin: 0 auto; }
+:is(.tt-root, .tn-root) .dr-card a:hover h2, :is(.tt-root, .tn-root) .dr-card a:focus-visible h2 { text-decoration: underline; text-decoration-color: var(--dr-gold); text-underline-offset: 0.2em; }
+:is(.tt-root, .tn-root) .dr-card p { margin: 0; line-height: 1.6; }
+:is(.tt-root, .tn-root) .dr-empty { max-width: 1100px; margin: 0 auto; }
 
 @media (max-width: 640px) {
-  .tt-root .dr-page { padding-top: 2.2rem; }
-  .tt-root .dr-iam { grid-template-columns: 1fr; }
-  .tt-root .dr-hero { margin-bottom: 2.2rem; }
-  .tt-root .dr-hero .dr-picture img { outline-offset: 3px; }
+  :is(.tt-root, .tn-root) .dr-page { padding-top: 2.2rem; }
+  :is(.tt-root, .tn-root) .dr-iam { grid-template-columns: 1fr; }
+  :is(.tt-root, .tn-root) .dr-hero { margin-bottom: 2.2rem; }
+  :is(.tt-root, .tn-root) .dr-hero .dr-picture img { outline-offset: 3px; }
 }

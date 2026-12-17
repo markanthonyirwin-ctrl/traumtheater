@@ -53,12 +53,6 @@ export interface Alternates {
  */
 export const pairs = {
   home: { de: '/', en: '/en/' },
-  spiritual: {
-    de: '/spirituelle-traumdeutung/',
-    en: '/en/spiritual-dream-interpretation/',
-  },
-  example: { de: '/beispiel-deutung/', en: '/en/example-interpretation/' },
-  blog: { de: '/blog/', en: '/en/blog/' },
   dreams: { de: '/traumdeutungen/', en: '/en/dream-interpretations/' },
 } satisfies Record<string, Alternates>;
 
@@ -124,8 +118,6 @@ export const ui: Record<Lang, Strings> = {
   de: {
     nav: [
       { href: '/#show', label: 'Die Sendung' },
-      { href: '/beispiel-deutung/', label: 'Beispiel' },
-      { href: '/blog/', label: 'Blog' },
     ],
     navCta: 'Traum einsenden ✦',
     navCtaHref: '/#traum',
@@ -135,11 +127,7 @@ export const ui: Record<Lang, Strings> = {
     switchTo: 'English',
     switchToAria: 'Switch to English',
     footerService: [
-      { href: '/spirituelle-traumdeutung/', label: 'Spirituelle Traumdeutung' },
-      { href: '/traeume-von-verstorbenen/', label: 'Träume von Verstorbenen' },
-      { href: '/beispiel-deutung/', label: 'Beispiel' },
       { href: '/traumdeutungen/', label: 'Gedeutete Träume' },
-      { href: '/blog/', label: 'Blog' },
     ],
     footerLegal: [
       { href: '/impressum/', label: 'Impressum' },
@@ -162,11 +150,6 @@ export const ui: Record<Lang, Strings> = {
     exampleBlurb: 'Eine vollständige Deutung, von Anfang bis Ende.',
     backHome: '← Zurück zur Startseite',
     services: [
-      {
-        href: '/spirituelle-traumdeutung/',
-        label: 'Spirituelle Traumdeutung',
-        blurb: 'Fundiert und spirituell, ohne esoterische Überfrachtung.',
-      },
       // German only for now. The English mirror is not built yet, so there is
       // deliberately no counterpart in the `en` list below.
       {
@@ -206,8 +189,6 @@ export const ui: Record<Lang, Strings> = {
   en: {
     nav: [
       { href: '/en/#show', label: 'The show' },
-      { href: '/en/example-interpretation/', label: 'Example' },
-      { href: '/en/blog/', label: 'Blog' },
     ],
     navCta: 'Send your dream ✦',
     navCtaHref: '/en/#traum',
@@ -217,10 +198,7 @@ export const ui: Record<Lang, Strings> = {
     switchTo: 'Deutsch',
     switchToAria: 'Auf Deutsch wechseln',
     footerService: [
-      { href: '/en/spiritual-dream-interpretation/', label: 'Spiritual dream interpretation' },
-      { href: '/en/example-interpretation/', label: 'Example' },
       { href: '/en/dream-interpretations/', label: 'Interpreted dreams' },
-      { href: '/en/blog/', label: 'Blog' },
     ],
     // These point at the German legal pages on purpose. The German text is the
     // binding version; a translation would be a second legal representation.
@@ -244,13 +222,7 @@ export const ui: Record<Lang, Strings> = {
     exampleLink: 'A full interpretation',
     exampleBlurb: 'One complete interpretation, from beginning to end.',
     backHome: '← Back to the homepage',
-    services: [
-      {
-        href: '/en/spiritual-dream-interpretation/',
-        label: 'Spiritual dream interpretation',
-        blurb: 'Spiritual work, kept grounded, without the mystical clutter.',
-      },
-    ],
+    services: [],
     serviceType: 'Dream interpretation',
     offerDescription:
       'Small business under §19 UStG, so no VAT is charged.',
