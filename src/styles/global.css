@@ -2202,3 +2202,5 @@
   max-width: 46ch;
   margin: 0 auto 0.9rem;
 }
+/* Footer links on the older pages were 10.6px (2026-12-17 type check). */
+.tt-root .tt-footer-links a { font-size: var(--size-small); }

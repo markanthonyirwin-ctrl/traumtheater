@@ -423,3 +423,96 @@
   position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
   --fx-bg: #000; --fx-surface: #0b0b0b; --fx-ink: #f5ecda; --fx-muted: #6b5a3a; --fx-accent: #b8862e; --fx-accent-ink: #1a0e04;
 }
+
+/* ═══ One type scale (2026-12-17, Mark: "some fonts were massive"). ═══
+   Six sizes for every night page, phone and desktop alike:
+   h1 page title · h2 section heading · h3 subheading · lead · body · small.
+   Nothing on a page is bigger than h1, nothing is smaller than small. */
+.tn-root {
+  --tt-h1: clamp(36px, 4.6vw, 56px);
+  --tt-h2: clamp(28px, 3.2vw, 40px);
+  --tt-h3: clamp(22px, 2.2vw, 28px);
+  --tt-lead: 20px;
+  --tt-body: 18px;
+  --tt-small: 15px;
+}
+/* h1: page titles, and the closing question (was 104px on desktop). */
+.tn-root .tn-hero h1,
+.tn-root .tn-thanks h1,
+.tn-root .tn-legal h1,
+.tn-root .dr-head h1,
+.tn-root .tn-final h2 { font-size: var(--tt-h1); line-height: 1.08; }
+.tn-root .tn-final h2 { max-width: 16ch; }
+/* h2: every section heading, and the statement that lights up word by
+   word (was 64px on desktop, a whole paragraph at headline size). */
+.tn-root .tn-section h2,
+.tn-root .tn-legal-doc h2 { font-size: var(--tt-h2); }
+.tn-root .tn-statement { --t-h2: var(--tt-h2); }
+.tn-root .tn-statement .mo-wh__text { max-width: 32ch; }
+/* h3: serif subheadings and the lead quote (was 40px / 34px). */
+.tn-root .tn-lead-gold,
+.tn-root .tn-video-soon,
+.tn-root .tn-quotes .tn-quote-lead blockquote,
+.tn-root .tn-legal-doc h3,
+.tn-root .dr-card h2,
+.tn-root .dr-cta-h { font-size: var(--tt-h3); }
+/* Lead: the sentence under a heading. */
+.tn-root .tn-sub,
+.tn-root .tn-final .tn-lead,
+.tn-root .tn-about p,
+.tn-root .tn-why .tn-compare .tn-us,
+.tn-root .dr-lead { font-size: var(--tt-lead); }
+/* Body: everything people read, form fields included. */
+.tn-root .tn-quotes blockquote,
+.tn-root .tn-form label,
+.tn-root .tn-form input:not([type="checkbox"]),
+.tn-root .tn-form textarea,
+.tn-root .tn-btn,
+.tn-root .tn-legal-doc p,
+.tn-root .tn-legal-doc li { font-size: var(--tt-body); }
+/* Small: labels, eyebrows, names, hints, footer. Was 9 to 14px in places. */
+.tn-root .tn-eyebrow,
+.tn-root .tn-compare h3,
+.tn-root .tn-statement-head h2,
+.tn-root .tn-quotes figcaption,
+.tn-root .tn-quotes-note,
+.tn-root .tn-form-hint,
+.tn-root .tn-check,
+.tn-root .tn-wink,
+.tn-root .tn-proof,
+.tn-root .tn-fine,
+.tn-root .tn-footer,
+.tn-root .tn-footer a,
+.tn-root .tn-top-lang,
+.tn-root .tn-phonebar,
+.tn-root .tn-legal-back { font-size: var(--tt-small) !important; }
+/* The wordmark in the top bar is a logo, not text: it keeps its own size,
+   but its tagline never drops below 12px (was 9 to 10px on phones). */
+.tn-root .tn-top-brand small { font-size: 14px !important; }
+@media (max-width: 480px) { .tn-root .tn-top-brand small { font-size: 12px !important; } }
+@media (max-width: 380px) {
+  .tn-root .tn-top-brand small { font-size: 11px !important; letter-spacing: 0.08em; }
+  .tn-root .tn-top-lang { font-size: 13px !important; }
+}
+
+/* The same scale on the article, legal and dream pages (2026-12-17).
+   .tn-root .tn-wrap / .dr-page in front so these outrank dreams.css. */
+.tn-root .tn-article h1,
+.tn-root .dr-page .dr-head h1 { font-size: var(--tt-h1); line-height: 1.08; }
+.tn-root .tn-prose h2,
+.tn-root .tn-article-cta h2,
+.tn-root .dr-page .tt-post-body h2 { font-size: var(--tt-h2); }
+.tn-root .tn-prose h3,
+.tn-root .tn-faq-item h3,
+.tn-root .dr-page .dr-card h2,
+.tn-root .dr-page .dr-cta-h,
+.tn-root .dr-page .tt-post-body h3 { font-size: var(--tt-h3); }
+.tn-root .tn-article-lead,
+.tn-root .dr-page .dr-lead { font-size: var(--tt-lead); }
+.tn-root .tn-prose p,
+.tn-root .tn-prose li { font-size: var(--tt-body); }
+.tn-root .dr-page .dr-label,
+.tn-root .dr-page .dr-sample,
+.tn-root .dr-page .dr-date,
+.tn-root .dr-page .dr-living-btn { font-size: var(--tt-small); }
+.tn-root .dr-page .tt-btn-email { font-size: var(--tt-small); padding: 14px 22px; }
