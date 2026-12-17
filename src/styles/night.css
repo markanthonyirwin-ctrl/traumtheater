@@ -516,3 +516,55 @@
 .tn-root .dr-page .dr-date,
 .tn-root .dr-page .dr-living-btn { font-size: var(--tt-small); }
 .tn-root .dr-page .tt-btn-email { font-size: var(--tt-small); padding: 14px 22px; }
+
+/* ═══ Last push (Mark, 2026-12-17): painting opens like an eye, and a
+   moving strip of review lines. Both CSS + a few lines of script, no WebGL. */
+
+/* 1. The show box carries a dream painting instead of the emblem. A circle
+   opens from the middle as the box comes up the screen (ShowEmbed script). */
+.tn-root .tn-video[data-iris] { background: #000; }
+.tn-video-art { position: absolute; inset: 0; z-index: 0; display: block; }
+.tn-video-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tn-video.is-iris .tn-video-art { clip-path: circle(var(--iris, 0px) at 50% 50%); }
+.tn-iris-ring { display: none; }
+.tn-video.is-iris .tn-iris-ring {
+  display: block; position: absolute; left: 50%; top: 50%; z-index: 1; pointer-events: none;
+  width: calc(var(--iris, 0px) * 2); height: calc(var(--iris, 0px) * 2);
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 1px solid rgba(232, 192, 106, 0.85); box-shadow: 0 0 24px rgba(232, 192, 106, 0.35);
+  opacity: var(--iris-ring, 1); transition: opacity 0.4s;
+}
+/* The words sit low over a dark fade, so the painting shows above them. */
+.tn-root .tn-video--soon[data-iris] { place-content: end center; padding: 20px; }
+.tn-root .tn-video--soon[data-iris]::before {
+  z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 62%, rgba(0,0,0,0.9) 100%);
+}
+.tn-root .tn-video--soon[data-iris] p { z-index: 2; }
+.tn-root .tn-video--soon[data-iris] p:not(.tn-video-soon) { background: none; padding: 0; color: rgba(245, 236, 218, 0.9); }
+.tn-root .tn-video[data-yt] .tn-video-play { position: relative; z-index: 2; background: rgba(0, 0, 0, 0.35); }
+@media (max-width: 919px) { .tn-root .tn-video--soon[data-iris] { aspect-ratio: 4 / 5; } }
+
+/* 2. Review strip: full width under the hero, slides slowly to the left. */
+.tn-strip {
+  position: relative; width: 100vw; left: 50%; transform: translateX(-50%);
+  overflow: hidden; padding: 18px 0; margin: 8px 0 0;
+  border-top: 1px solid var(--tn-line); border-bottom: 1px solid var(--tn-line);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.tn-strip-track { display: flex; width: max-content; animation: tn-strip 70s linear infinite; }
+.tn-strip:hover .tn-strip-track, .tn-strip:focus-within .tn-strip-track { animation-play-state: paused; }
+.tn-strip-list { display: flex; gap: 56px; padding: 0 28px; margin: 0; list-style: none; }
+.tn-strip-list li {
+  white-space: nowrap; font-family: var(--tn-serif); font-size: var(--tt-lead, 20px); color: var(--tn-ink);
+  display: flex; align-items: baseline; gap: 12px;
+}
+.tn-strip-stars { color: var(--tn-gold); font-family: var(--tn-sans); font-size: 13px; letter-spacing: 0.1em; }
+.tn-strip-name { font-family: var(--tn-sans); font-size: var(--tt-small, 15px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tn-gold); }
+@keyframes tn-strip { to { transform: translateX(-50%); } }
+@media (max-width: 919px) { .tn-strip-track { animation-duration: 55s; } .tn-strip { padding: 14px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tn-strip { overflow-x: auto; }
+  .tn-strip-track { animation: none; }
+  .tn-strip-list[aria-hidden] { display: none; }
+}

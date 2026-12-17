@@ -1,0 +1,25 @@
+---
+// A slow strip of review lines under the hero (Mark, 2026-12-17). Pure CSS:
+// the list is drawn twice and slides by half its width, so it loops without a
+// seam. Screen readers get the list once. Reduced motion: it stands still and
+// scrolls sideways by hand. Pauses while hovered or focused.
+import { reviewSnippets } from '../data/testimonials';
+import type { Lang } from '../i18n/ui';
+
+export interface Props { lang?: Lang }
+const { lang = 'de' } = Astro.props;
+const items = reviewSnippets[lang];
+const label = lang === 'de' ? 'Stimmen aus den Bewertungen' : 'Lines from the reviews';
+---
+
+<section class="tn-strip" aria-label={label}>
+  <div class="tn-strip-track">
+    {[0, 1].map((copy) => (
+      <ul class="tn-strip-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map(([name, line]) => (
+          <li><span class="tn-strip-stars" aria-hidden="true">★★★★★</span> {line} <span class="tn-strip-name">{name}</span></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>

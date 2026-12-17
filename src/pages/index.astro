@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import DreamForm from '../components/DreamForm.astro';
 import ShowEmbed from '../components/ShowEmbed.astro';
 import PhoneBar from '../components/PhoneBar.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
 import { pairs } from '../i18n/ui';
 import { testimonials } from '../data/testimonials';
 import { homeJsonLd } from '../data/jsonld';
@@ -43,6 +44,8 @@ const showTagline = showTaglines.de;
       </div>
       <DreamForm lang="de" />
     </section>
+
+    <ReviewStrip lang="de" />
 
     <section class="tn-section tn-split tn-why" aria-labelledby="warum">
       <div class="tn-split-head">
