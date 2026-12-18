@@ -28,6 +28,6 @@ export const facebookPageUrl = '';
 export const latestEpisodeId = '';
 
 /** Mollie payment link for the written report (29 €). Empty hides the pay button. */
-export const molliePaymentLink = '';
+export const molliePaymentLink = 'https://payment-links.mollie.com/payment/Y5A8qebc8fWVrWDhnjNyv';
 
 export const reportPrice = '29 €';

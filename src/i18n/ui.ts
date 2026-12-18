@@ -138,7 +138,7 @@ export const ui: Record<Lang, Strings> = {
     ],
     footerLegalNote: '',
     footerTagline:
-      '© Traumtheater · Persönliche Traumdeutung nach der Aisling-Methode · Für Deutschland, Österreich und die Schweiz · Alle Inhalte vertraulich',
+      '© Traumtheater · Persönliche Traumdeutung nach der Aisling-Methode · Alle Inhalte vertraulich',
     offerLabel: 'Angebot',
     faqHeading: 'Häufige Fragen',
     ctaHeading: 'Schick mir deinen Traum',
@@ -211,7 +211,7 @@ export const ui: Record<Lang, Strings> = {
     ],
     footerLegalNote: 'The legal pages are in German, as required for a business based in Germany.',
     footerTagline:
-      '© Traumtheater · Personal dream interpretation with the Aisling Method · For Germany, Austria and Switzerland · Everything you send stays confidential',
+      '© Traumtheater · Personal dream interpretation with the Aisling Method · Everything you send stays confidential',
     offerLabel: 'Offer',
     faqHeading: 'Common questions',
     ctaHeading: 'Send me your dream',
