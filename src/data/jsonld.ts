@@ -1,6 +1,7 @@
 // Structured data for both homepages. One builder so the two languages cannot
 // drift on facts (address, credentials, rating count).
 import { testimonials } from './testimonials';
+import { youtubeChannelUrl } from './show';
 import { site, type Lang } from '../i18n/ui';
 
 const text = {
@@ -58,7 +59,7 @@ export function homeJsonLd(lang: Lang) {
               recognizedBy: { '@type': 'Organization', name: 'Aisling School' },
             },
           ],
-          sameAs: ['https://www.provenexpert.com/mark-anthony-irwin/'],
+          sameAs: ['https://www.provenexpert.com/mark-anthony-irwin/', youtubeChannelUrl].filter(Boolean),
           worksFor: { '@id': `${site}/#business` },
         },
         {
@@ -66,6 +67,7 @@ export function homeJsonLd(lang: Lang) {
           '@id': `${site}/#business`,
           name: 'Traumtheater',
           description: t.business,
+          ...(youtubeChannelUrl && { sameAs: [youtubeChannelUrl] }),
           image: `${site}/assets/logo.png`,
           url: home,
           address: {
