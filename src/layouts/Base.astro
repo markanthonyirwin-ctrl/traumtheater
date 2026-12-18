@@ -8,6 +8,7 @@ import {
   type Lang,
   type Alternates,
 } from '../i18n/ui';
+import { youtubeChannelUrl } from '../data/show';
 
 export interface Props {
   title: string;
@@ -139,7 +140,10 @@ const switchHref = withSlash(alternates ? alternates[otherLang] : homePath[other
       <div id="inhalt" tabindex="-1"></div>
       <slot />
       <footer class="tn-footer">
-        <nav>{t.footerService.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+        <nav>
+          {t.footerService.map((l) => <a href={l.href}>{l.label}</a>)}
+          {youtubeChannelUrl && <a href={youtubeChannelUrl} target="_blank" rel="noopener noreferrer">YouTube ↗</a>}
+        </nav>
         <nav>{t.footerLegal.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
         {t.footerLegalNote && <p>{t.footerLegalNote}</p>}
         <p>{t.footerTagline}</p>

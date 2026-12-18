@@ -16,7 +16,7 @@ export const showTaglines = {
 } as const;
 
 /** Full YouTube channel URL, e.g. 'https://www.youtube.com/@traumtheater'. Empty hides the link. */
-export const youtubeChannelUrl = '';
+export const youtubeChannelUrl = 'https://www.youtube.com/@DreamTheatreLive';
 
 /** Facebook Page URL. Empty hides the link. */
 export const facebookPageUrl = '';
