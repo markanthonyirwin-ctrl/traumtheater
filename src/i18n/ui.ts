@@ -54,6 +54,7 @@ export interface Alternates {
 export const pairs = {
   home: { de: '/', en: '/en/' },
   dreams: { de: '/traumdeutungen/', en: '/en/dream-interpretations/' },
+  support: { de: '/unterstuetzen/', en: '/en/support/' },
 } satisfies Record<string, Alternates>;
 
 interface Strings {
@@ -112,6 +113,24 @@ interface Strings {
   dreamsEmpty: string;
   clipPlay: string;
   clipReplay: string;
+  /**
+   * Supporter contributions via Mollie. Wording stays "voluntary contribution"
+   * / "freiwilliger Unterstützungsbeitrag": this is business income, not a
+   * charitable donation, so nothing here may read as tax-deductible.
+   */
+  supportHeading: string;
+  supportBody: string;
+  supportChoose: string;
+  supportCta: string;
+  supportNoSub: string;
+  supportSecure: string;
+  supportThanks: string;
+  supportLink: string;
+  supportHref: string;
+  supportMore: string;
+  supportSoon: string;
+  /** Takes the minimum amount, e.g. '3 €'. */
+  supportMin: (amount: string) => string;
 }
 
 export const ui: Record<Lang, Strings> = {
@@ -129,6 +148,7 @@ export const ui: Record<Lang, Strings> = {
     footerService: [
       { href: '/traeume-von-verstorbenen/', label: 'Träume von Verstorbenen' },
       { href: '/traumdeutungen/', label: 'Gedeutete Träume' },
+      { href: '/unterstuetzen/', label: 'Unterstützen' },
     ],
     footerLegal: [
       { href: '/impressum/', label: 'Impressum' },
@@ -185,6 +205,21 @@ export const ui: Record<Lang, Strings> = {
     dreamsEmpty: 'Noch keine gedeuteten Träume.',
     clipPlay: 'Bild bewegen',
     clipReplay: 'Noch einmal',
+    supportHeading: 'Unterstütze meine Arbeit',
+    supportBody:
+      'Wenn dir meine Traumdeutungen, Videos oder Gespräche neue Erkenntnisse geschenkt haben, kannst du mich dabei unterstützen, meine Arbeit weiterhin frei zugänglich zu machen.',
+    supportChoose: 'Wähle deinen Unterstützungsbetrag',
+    supportCta: 'Traumtheater unterstützen',
+    supportNoSub: 'Einmalige, freiwillige Unterstützung. Kein Abo.',
+    supportSecure: 'Sichere Zahlung über Mollie.',
+    supportThanks:
+      'Vielen Dank für deine Unterstützung. Deine Zahlung wird über Mollie abgewickelt.',
+    supportLink: 'Unterstützen',
+    supportHref: '/unterstuetzen/',
+    supportMore: 'Mehr dazu',
+    supportSoon:
+      'Der Zahlungslink wird gerade eingerichtet. Schau in ein paar Tagen wieder vorbei. Träume einsenden kannst du jederzeit kostenlos.',
+    supportMin: (amount: string) => `Ab ${amount}. Den Betrag wählst du selbst.`,
   },
 
   en: {
@@ -200,6 +235,7 @@ export const ui: Record<Lang, Strings> = {
     switchToAria: 'Auf Deutsch wechseln',
     footerService: [
       { href: '/en/dream-interpretations/', label: 'Interpreted dreams' },
+      { href: '/en/support/', label: 'Support' },
     ],
     // These point at the German legal pages on purpose. The German text is the
     // binding version; a translation would be a second legal representation.
@@ -250,6 +286,20 @@ export const ui: Record<Lang, Strings> = {
     dreamsEmpty: 'No interpreted dreams yet.',
     clipPlay: 'Bring it to life',
     clipReplay: 'Once more',
+    supportHeading: 'Support my work',
+    supportBody:
+      'If my dream interpretations, videos or conversations have brought you insight, you can help me continue creating and sharing them freely.',
+    supportChoose: 'Choose your contribution',
+    supportCta: 'Support Dream Theatre',
+    supportNoSub: 'One-time, voluntary contribution. No subscription.',
+    supportSecure: 'Secure payment via Mollie.',
+    supportThanks: 'Thank you for supporting my work. Your payment is processed by Mollie.',
+    supportLink: 'Support',
+    supportHref: '/en/support/',
+    supportMore: 'More about this',
+    supportSoon:
+      'The payment link is being set up. Do come back in a few days. Sending a dream is free and open as always.',
+    supportMin: (amount: string) => `From ${amount}. You choose the amount yourself.`,
   },
 };
 

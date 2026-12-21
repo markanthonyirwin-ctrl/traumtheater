@@ -1,0 +1,40 @@
+---
+// Where Mollie sends supporters back to. One reusable payment link has one
+// redirect URL, so this page is bilingual: German first, English underneath.
+//
+// It must NOT state that a payment succeeded. Mollie redirects here after a
+// paid, cancelled, failed or still-pending payment alike, and the redirect is
+// no proof of anything. The confirmation comes from Mollie, not from us.
+import Base from '../../../layouts/Base.astro';
+import { useTranslations } from '../../../i18n/ui';
+import '../../../styles/night.css';
+
+const de = useTranslations('de');
+const en = useTranslations('en');
+---
+
+<Base
+  title="Danke | Thank you | Traumtheater"
+  description="Danke, dass du Traumtheater unterstützt. Thank you for supporting Dream Theatre."
+  path="/unterstuetzen/danke/"
+  noindex={true}
+  variant="night">
+  <main class="tn-thanks">
+    <h1>Danke · Thank you</h1>
+
+    <p lang="de">{de.supportThanks}</p>
+    <p lang="de" class="tn-fine">
+      Wenn die Zahlung durchgegangen ist, schickt dir Mollie eine Bestätigung per E-Mail. Hast du
+      abgebrochen oder ist etwas schiefgegangen, wurde nichts abgebucht, und du kannst es jederzeit
+      noch einmal versuchen.
+    </p>
+
+    <p lang="en">{en.supportThanks}</p>
+    <p lang="en" class="tn-fine">
+      If the payment went through, Mollie sends you a confirmation by email. If you cancelled or
+      something went wrong, nothing has been charged and you can try again whenever you like.
+    </p>
+
+    <p><a class="tn-btn" href="/">Zur Startseite</a> <a class="tn-btn tn-btn--ghost" href="/en/">Homepage</a></p>
+  </main>
+</Base>

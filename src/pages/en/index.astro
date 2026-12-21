@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import DreamForm from '../../components/DreamForm.astro';
 import ShowEmbed from '../../components/ShowEmbed.astro';
+import SupportBlock from '../../components/SupportBlock.astro';
 import PhoneBar from '../../components/PhoneBar.astro';
 import ReviewStrip from '../../components/ReviewStrip.astro';
 import { pairs } from '../../i18n/ui';
@@ -127,6 +128,9 @@ const showTagline = showTaglines.en;
       <h2>What did you dream last night?</h2>
       <p class="tn-lead">One short form, two minutes. Anonymous if you like.</p>
       <a class="tn-btn" href="#traum">Send your dream</a>
+    </section>
+    <section class="tn-section tn-support-strip" aria-labelledby="unterstuetzen">
+      <SupportBlock lang="en" variant="teaser" />
     </section>
     <PhoneBar lang="en" />
   </main>

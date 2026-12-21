@@ -1,0 +1,50 @@
+---
+// Voluntary supporter contributions through Mollie (December 2026).
+//
+// Deliberately plain: one accessible link to Mollie's hosted checkout, no
+// modal, no JavaScript, no preset amounts. The amount is entered on Mollie's
+// own page, so nothing here may suggest the site passed one along.
+//
+// Wording stays "voluntary contribution" / "freiwilliger Unterstützungsbeitrag".
+// This is business income, not a charitable donation: no tax-deductible claim,
+// no donation receipt, no supporter names or amounts on the site.
+//
+// `variant="teaser"` is the short version for the homepage, under the main
+// dream call to action. `variant="full"` is the shareable support page.
+import { useTranslations, type Lang } from '../i18n/ui';
+import { mollieSupportUrl, supportMinAmount } from '../data/show';
+
+export interface Props {
+  lang?: Lang;
+  variant?: 'teaser' | 'full';
+}
+const { lang = 'de', variant = 'full' } = Astro.props;
+const t = useTranslations(lang);
+const live = mollieSupportUrl !== '';
+const teaser = variant === 'teaser';
+---
+
+<div class={`tn-support tn-support--${variant}`}>
+  {teaser
+    ? <h2 id="unterstuetzen">{t.supportHeading}</h2>
+    : <h1>{t.supportHeading}</h1>}
+  <p class="tn-lead">{t.supportBody}</p>
+  {live ? (
+    <>
+      <p class="tn-support-choose">{t.supportChoose}</p>
+      <div class="tn-btns">
+        <a class="tn-btn tn-btn--ghost" href={mollieSupportUrl} rel="noopener">{t.supportCta}</a>
+      </div>
+      <p class="tn-fine">
+        {t.supportNoSub} {t.supportSecure}
+        {supportMinAmount && ` ${t.supportMin(supportMinAmount)}`}
+      </p>
+      {teaser && <p class="tn-fine"><a href={t.supportHref}>{t.supportMore}</a></p>}
+    </>
+  ) : (
+    <>
+      <p class="tn-fine">{t.supportSoon}</p>
+      {teaser && <p class="tn-fine"><a href={t.supportHref}>{t.supportMore}</a></p>}
+    </>
+  )}
+</div>

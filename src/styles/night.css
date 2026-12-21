@@ -441,6 +441,7 @@
 .tn-root .tn-thanks h1,
 .tn-root .tn-legal h1,
 .tn-root .dr-head h1,
+.tn-root .tn-support--full h1,
 .tn-root .tn-final h2 { font-size: var(--tt-h1); line-height: 1.08; }
 .tn-root .tn-final h2 { max-width: 16ch; }
 /* h2: every section heading, and the statement that lights up word by
@@ -568,3 +569,15 @@
   .tn-strip-track { animation: none; }
   .tn-strip-list[aria-hidden] { display: none; }
 }
+
+/* --- Supporter contributions (December 2026) -----------------------------
+   The support block sits after the main dream call to action and must stay
+   visibly secondary to it: ghost button, no gold fill, no full-width band. */
+.tn-support .tn-lead { margin-bottom: 20px; }
+.tn-support-choose { color: var(--tn-ink); margin: 0 0 14px; }
+.tn-support .tn-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.tn-support .tn-fine a { color: var(--tn-gold); }
+.tn-support--full h1 { margin: 0 0 18px; }
+.tn-support-page { max-width: 720px; }
+.tn-support-page .tn-fine { margin-top: 20px; }
+.tn-support-strip { border-top: 1px solid var(--tn-line); }

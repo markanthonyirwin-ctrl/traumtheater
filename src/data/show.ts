@@ -31,3 +31,24 @@ export const latestEpisodeId = '';
 export const molliePaymentLink = 'https://payment-links.mollie.com/payment/Y5A8qebc8fWVrWDhnjNyv';
 
 export const reportPrice = '29 €';
+
+/**
+ * Mollie payment link for the voluntary supporter contributions
+ * ("Unterstütze meine Arbeit" / "Support my work"). This is a public hosted
+ * checkout URL, not a secret: no API key belongs in this repo.
+ *
+ * PLACEHOLDER — Mark still has to create the reusable payment link in the
+ * Mollie dashboard (EUR, "customer enters the price", no expiry date, redirect
+ * to https://traum-theater.de/unterstuetzen/danke/). Paste the link here, push,
+ * and the support section, the footer link and the two support pages switch on
+ * by themselves. While it is empty, the buttons stay hidden and the support
+ * pages say the link is being set up.
+ */
+export const mollieSupportUrl = '';
+
+/**
+ * Minimum contribution as shown in the copy, e.g. '3 €'. Mollie enforces its
+ * own minimum on the link itself; this is only what the page says. Empty
+ * leaves the sentence about a minimum out entirely.
+ */
+export const supportMinAmount = '';

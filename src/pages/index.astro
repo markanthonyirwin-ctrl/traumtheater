@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import DreamForm from '../components/DreamForm.astro';
 import ShowEmbed from '../components/ShowEmbed.astro';
+import SupportBlock from '../components/SupportBlock.astro';
 import PhoneBar from '../components/PhoneBar.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import { pairs } from '../i18n/ui';
@@ -128,6 +129,9 @@ const showTagline = showTaglines.de;
       <h2>Was hast du heute Nacht geträumt?</h2>
       <p class="tn-lead">Ein Formular, zwei Minuten. Anonym, wenn du magst.</p>
       <a class="tn-btn" href="#traum">Traum einsenden</a>
+    </section>
+    <section class="tn-section tn-support-strip" aria-labelledby="unterstuetzen">
+      <SupportBlock lang="de" variant="teaser" />
     </section>
     <PhoneBar lang="de" />
   </main>
