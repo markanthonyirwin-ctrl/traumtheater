@@ -1,0 +1,28 @@
+---
+// Shareable support page: the stable URL for YouTube descriptions, pinned
+// comments, livestream chat and the QR code in OBS. Kept short on purpose.
+import Base from '../../layouts/Base.astro';
+import SupportBlock from '../../components/SupportBlock.astro';
+import { pairs, useTranslations } from '../../i18n/ui';
+import '../../styles/night.css';
+
+const t = useTranslations('de');
+const title = 'Traumtheater unterstützen | Freiwilliger Beitrag';
+const description =
+  'Traumdeutungen, Videos und die wöchentliche Live-Sendung bleiben kostenlos. Mit einem freiwilligen, einmaligen Beitrag über Mollie hilfst du dabei.';
+---
+
+<Base title={title} description={description} path="/unterstuetzen/" alternates={pairs.support} variant="night">
+  <main class="tn-wrap">
+    <section class="tn-section tn-support-page">
+      <SupportBlock lang="de" variant="full" />
+      <p class="tn-fine">
+        Die Unterstützung ist freiwillig. Alles bleibt auch ohne sie zugänglich: Träume einsenden,
+        die Sendung ansehen und die veröffentlichten Deutungen lesen, kostenlos wie bisher.
+        Ein Beitrag bringt keinen Vorrang und keine zugesagte Deutung. Es ist kein Spendenbeitrag
+        im Sinne des Steuerrechts, also keine Spendenquittung und nichts, was sich absetzen lässt.
+      </p>
+      <p class="tn-fine"><a href="/#traum">Traum einsenden</a> · <a href="/">{t.backHome}</a></p>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,27 @@
+---
+// English twin of /unterstuetzen/. Same stable-URL job for the YouTube channel.
+import Base from '../../../layouts/Base.astro';
+import SupportBlock from '../../../components/SupportBlock.astro';
+import { pairs, useTranslations } from '../../../i18n/ui';
+import '../../../styles/night.css';
+
+const t = useTranslations('en');
+const title = 'Support Dream Theatre | Voluntary contribution';
+const description =
+  'The dream interpretations, the videos and the weekly live show stay free. A one-off voluntary contribution through Mollie helps keep them that way.';
+---
+
+<Base title={title} description={description} path="/en/support/" lang="en" alternates={pairs.support} variant="night">
+  <main class="tn-wrap">
+    <section class="tn-section tn-support-page">
+      <SupportBlock lang="en" variant="full" />
+      <p class="tn-fine">
+        Supporting is voluntary. Everything stays open without it: send a dream, watch the show and
+        read the published interpretations, free as before. A contribution buys no priority and no
+        promised interpretation. It is not a charitable donation, so there is no donation receipt
+        and nothing to claim against tax.
+      </p>
+      <p class="tn-fine"><a href="/en/#traum">Send your dream</a> · <a href="/en/">{t.backHome}</a></p>
+    </section>
+  </main>
+</Base>
